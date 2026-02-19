@@ -8,16 +8,16 @@ namespace ComparisonOrchestrator.Services.Comparison.Strategies
 {
     public class ContentHashStrategy : IComparisonStrategy
     {
-        public List<Result> Compare(List<FilePair> files)
+        public List<ResultModel> Compare(List<FilePair> files)
         {
-            var results = new List<Result>();
+            var results = new List<ResultModel>();
 
             foreach (var pair in files)
             {
                 // Handle destination file missing
                 if (pair.Destination == null)
                 {
-                    results.Add(new Result
+                    results.Add(new ResultModel
                     {
                         FileName = pair.FileName,
                         FileExists = false,
@@ -30,7 +30,7 @@ namespace ComparisonOrchestrator.Services.Comparison.Strategies
                 // Compare values
                 bool match = pair.Source.Value == pair.Destination.Value;
 
-                results.Add(new Result
+                results.Add(new ResultModel
                 {
                     FileName = pair.FileName,
                     FileExists = true,

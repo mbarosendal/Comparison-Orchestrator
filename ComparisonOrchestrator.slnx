@@ -1,3 +1,4 @@
 <Solution>
-  <Project Path="ComparisonOrchestrator/ComparisonOrchestrator.csproj" />
+  <Project Path="ComparisonOrchestrator/ComparisonOrchestrator.csproj" Id="e36515de-dace-474e-9b4c-672fddba6f57" />
+  <Project Path="LocalTest/LocalTest.csproj" Id="6a21c9df-a4ac-405b-8e41-6802caed2dcf" />
 </Solution>

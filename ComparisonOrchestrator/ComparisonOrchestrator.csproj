@@ -45,19 +45,22 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CompareFilesOrchestrator.cs" />
-    <Compile Include="Models\Results\Result.cs" />
-    <Compile Include="Services\Comparison\StrategyFactory.cs" />
-    <Compile Include="Services\Comparison\Strategies\ContentHashStrategy.cs" />
-    <Compile Include="Services\Comparison\Strategies\DefaultStrategy.cs" />
-    <Compile Include="Services\Comparison\Strategies\LastModifiedStrategy.cs" />
+    <Compile Include="Models\Output\ResultModel.cs" />
+    <Compile Include="Services\Comparison\ComparisonService.cs" />
+    <Compile Include="Services\Strategy\StrategyFactory.cs" />
+    <Compile Include="Services\Strategy\Strategies\ContentHashStrategy.cs" />
+    <Compile Include="Services\Strategy\Strategies\DefaultStrategy.cs" />
+    <Compile Include="Services\Strategy\Strategies\LastModifiedStrategy.cs" />
     <Compile Include="Services\Mappers\DataTableToObjectMapper.cs" />
-    <Compile Include="Models\Request\RequestModels.cs" />
+    <Compile Include="Models\Input\RequestModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\Mappers\ObjectToDataTableMapper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,9 +1,10 @@
 ﻿using ComparisonOrchestrator.Services.Comparison;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK.Attributes;
+using Modules.FileComparison.Engine;
 using Modules.FileComparison.Mappers;
 using Modules.FileComparison.Request;
-using Modules.FileComparison.RequestModels;
+using Modules.FileComparison.Result;
 using Modules.FileComparison.Services;
 using System;
 using System.Collections.Generic;
@@ -76,8 +77,7 @@ namespace Modules.FileComparison
 
             // Step 3: Run the comparison and get results
             var comparisonService = new ComparisonService(strategy);
-            List<Result> results = comparisonService.Compare(request.Files);
-
+            List<ResultModel> results = comparisonService.Compare(request.Files);
 
             // Step 4: Convert the results back into a data table
             FilesToUpload = ObjectToDataTableMapper.ToDataTable(results);

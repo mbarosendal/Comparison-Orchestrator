@@ -5,7 +5,7 @@ namespace Modules.FileComparison.Mappers
 {
     public static class ObjectToDataTableMapper
     {
-        public static DataTable ToDataTable(List<Result.Result> results)
+        public static DataTable ToDataTable(List<Result.ResultModel> results)
         {
             DataTable dt = new DataTable();
 
