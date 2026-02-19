@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Data;
-using ComparisonOrchestrator.Services.Comparison;
-using Modules.FileComparison.Mappers;
+using Modules.FileComparison.Engine;
 using Modules.FileComparison.Services;
+using Modules.FileComparison.Strategy;
 
 namespace LocalTestHarness
 {
@@ -25,12 +25,12 @@ namespace LocalTestHarness
             var results = service.Compare(request.Files);
 
             // 5. Dump results to console
-            //Console.WriteLine("=== Comparison Results ===");
-            //foreach (var r in results)
-            //{
-            //    Console.WriteLine(
-            //        $"{r.FileName,-20} | Exists: {r.FileExists,-5} | Upload: {r.ShouldUpload,-5} | {r.Reason}");
-            //}
+            Console.WriteLine("=== Comparison Results ===");
+            foreach (var r in results)
+            {
+                Console.WriteLine(
+                    $"{r.FileName,-20} | Exists: {r.FileExists,-5} | Upload: {r.ShouldUpload,-5} | {r.Reason}");
+            }
 
             Console.ReadLine();
         }

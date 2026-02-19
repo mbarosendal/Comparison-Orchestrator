@@ -1,10 +1,9 @@
-﻿using ComparisonOrchestrator.Services.Comparison;
-using Modules.FileComparison.Request;
+﻿using Modules.FileComparison.Request;
 using Modules.FileComparison.Result;
 using System;
 using System.Collections.Generic;
 
-namespace ComparisonOrchestrator.Services.Comparison.Strategies
+namespace Modules.FileComparison.Strategy.Strategies
 {
     public class ContentHashStrategy : IComparisonStrategy
     {

@@ -1,11 +1,11 @@
-﻿using ComparisonOrchestrator.Services.Comparison;
-using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
+﻿using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK.Attributes;
 using Modules.FileComparison.Engine;
 using Modules.FileComparison.Mappers;
 using Modules.FileComparison.Request;
 using Modules.FileComparison.Result;
 using Modules.FileComparison.Services;
+using Modules.FileComparison.Strategy;
 using System;
 using System.Collections.Generic;
 using System.Data;

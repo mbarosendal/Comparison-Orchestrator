@@ -1,6 +1,6 @@
-﻿using ComparisonOrchestrator.Services.Comparison;
-using Modules.FileComparison.Request;
+﻿using Modules.FileComparison.Request;
 using Modules.FileComparison.Result;
+using Modules.FileComparison.Strategy;
 using System.Collections.Generic;
 
 namespace Modules.FileComparison.Engine
