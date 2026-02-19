@@ -1,4 +1,5 @@
-﻿using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
+﻿using ComparisonOrchestrator.Services.Comparison;
+using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK.Attributes;
 using Modules.FileComparison.Mappers;
 using Modules.FileComparison.Request;
@@ -56,6 +57,7 @@ namespace Modules.FileComparison
 
         public override void Execute(ActionContext context)
         {
+            // Guard clauses to ensure input data is valid before processing
             if (SourceFilesTable == null)
                 throw new ArgumentNullException(nameof(SourceFilesTable));
 
@@ -70,7 +72,6 @@ namespace Modules.FileComparison
             );
 
             // Step 2: Select the appropriate comparison strategy based on the request
-
             var strategy = StrategyFactory.Create(request.ComparisonMode);
 
             // Step 3: Run the comparison and get results

@@ -46,10 +46,14 @@
   <ItemGroup>
     <Compile Include="CompareFilesOrchestrator.cs" />
     <Compile Include="Models\Results\Result.cs" />
-    <Compile Include="Services\DataTableToObjectMapper.cs" />
+    <Compile Include="Services\Comparison\StrategyFactory.cs" />
+    <Compile Include="Services\Comparison\Strategies\ContentHashStrategy.cs" />
+    <Compile Include="Services\Comparison\Strategies\DefaultStrategy.cs" />
+    <Compile Include="Services\Comparison\Strategies\LastModifiedStrategy.cs" />
+    <Compile Include="Services\Mappers\DataTableToObjectMapper.cs" />
     <Compile Include="Models\Request\RequestModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Services\ObjectToDataTableMapper.cs" />
+    <Compile Include="Services\Mappers\ObjectToDataTableMapper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
