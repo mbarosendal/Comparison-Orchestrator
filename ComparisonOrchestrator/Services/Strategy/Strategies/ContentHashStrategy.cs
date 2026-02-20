@@ -13,7 +13,7 @@ namespace Modules.FileComparison.Strategy.Strategies
 
             foreach (var pair in files)
             {
-                // Handle destination file missing
+                // First check: Handle destination file missing
                 if (pair.Destination == null)
                 {
                     results.Add(new ResultModel
@@ -26,15 +26,28 @@ namespace Modules.FileComparison.Strategy.Strategies
                     continue;
                 }
 
-                // Compare values
-                bool match = pair.Source.Value == pair.Destination.Value;
+                // Second check: Handle content hashes missing
+                if (string.IsNullOrWhiteSpace(pair.Source.Value) || string.IsNullOrWhiteSpace(pair.Destination.Value))
+                {
+                    results.Add(new ResultModel
+                    {
+                        FileName = pair.FileName,
+                        FileExists = true,
+                        ShouldUpload = true,
+                        Reason = "One or both content hashes missing"
+                    });
+                    continue;
+                }
+
+                // Third check: Compare content hashes
+                bool match = pair.Source.Value.Equals(pair.Destination.Value, StringComparison.OrdinalIgnoreCase);
 
                 results.Add(new ResultModel
                 {
                     FileName = pair.FileName,
                     FileExists = true,
-                    ShouldUpload = !match,
-                    Reason = match ? "Content hash matches" : "Hash differs"
+                    ShouldUpload = !match, // (different = UPLOAD, same = DON'T upload)
+                    Reason = match ? "Content hash matches" : "Content hash differs"
                 });
             }
 

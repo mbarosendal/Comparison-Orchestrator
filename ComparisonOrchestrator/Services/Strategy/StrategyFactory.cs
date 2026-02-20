@@ -10,14 +10,14 @@ using System.Threading.Tasks;
 namespace Modules.FileComparison.Strategy
 {
 
-    // Contract for all comparison strategies - each strategy will implement this interface to provide its own comparison logic based on the input file pairs and return a list of results indicating which files should be uploaded and why
+    // Contract for all comparison strategies - each strategy must implement this interface
     public interface IComparisonStrategy
     {
         List<ResultModel> Compare(List<FilePair> files);
     }
 
 
-    // Strategy pattern to allow for different comparison modes to be implemented and selected at runtime based on input parameters
+    // Factory to produce the relevant strategy object based on the provided comparison strategy
     public static class StrategyFactory
     {
         public static IComparisonStrategy Create(string mode)

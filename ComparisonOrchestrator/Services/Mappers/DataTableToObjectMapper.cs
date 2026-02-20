@@ -7,10 +7,7 @@ namespace Modules.FileComparison.Services
 {
     public static class DataTableToObjectMapper
     {
-        public static CompareRequest BuildRequest(
-            DataTable source,
-            DataTable destination,
-            string strategyName)
+        public static CompareRequest BuildRequest(DataTable tblSource, DataTable tblDestination, string strategyName)
         {
             var request = new CompareRequest
             {
@@ -18,25 +15,29 @@ namespace Modules.FileComparison.Services
                 Files = new List<FilePair>()
             };
 
-            foreach (DataRow srcRow in source.Rows)
+            // Look through both tables to create the file pairs
+            foreach (DataRow srcRow in tblSource.Rows)
             {
-                string file = srcRow["FileName"]?.ToString();
+                string srcFileName = srcRow["FileName"]?.ToString();
                 string srcValue = srcRow["Value"]?.ToString();
 
-                DataRow destRow = FindByName(destination, file);
+                // Look for the same file by name in the destination table
+                DataRow destRow = FindByName(tblDestination, srcFileName);
                 string destValue = destRow?["Value"]?.ToString();
-
+     
+                // Build a list of file pairs by name
                 var filePair = new FilePair
                 {
-                    FileName = file,
+                    FileName = srcFileName,
                     Source = new FileMetadata
                     {
-                        FileName = file,
+                        FileName = srcFileName,
                         Value = srcValue
                     },
+                    // Null cases are handled by strategies later
                     Destination = destRow == null ? null : new FileMetadata
                     {
-                        FileName = file,
+                        FileName = srcFileName,
                         Value = destValue
                     }
                 };
@@ -47,10 +48,10 @@ namespace Modules.FileComparison.Services
             return request;
         }
 
-        private static DataRow FindByName(DataTable table, string fileName)
+        private static DataRow FindByName(DataTable tblDestination, string srcFileName)
         {
-            foreach (DataRow row in table.Rows)
-                if (row["FileName"].ToString().Equals(fileName, StringComparison.OrdinalIgnoreCase))
+            foreach (DataRow row in tblDestination.Rows)
+                if (row["FileName"].ToString().Equals(srcFileName, StringComparison.OrdinalIgnoreCase))
                     return row;
 
             return null;

@@ -12,19 +12,18 @@ using System.Data;
 
 namespace Modules.FileComparison
 {
-    // Explain the expected format of the data tables in input and output here!
     [Action(
         Id = "CompareFilesOrchestrator",
         //Name = "File Comparison Orchestrator",
-        Description = "Compares two data tables of information about files using the selected comparison mode and returns results of the comparison."
+        Description = "Compares two data tables with information about files using the selected comparison mode and returns results of the comparison."
     )]
-    public class CompareFilesOrchestrator : ActionBase
+    public class Orchestrator : ActionBase
     {
     //  Input arguments
 
         [InputArgument(
             Name = "Source Files Table",
-            Description = "A data table representing files in the source folder. Must contain at least a FileName column and a Value column (e.g., hash, timestamp, or JSON)."
+            Description = "A data table representing files in the source folder. Must contain at least a FileName column and a Value column (containing values for .contentHash or .lastModified)."
         )]
         public DataTable SourceFilesTable { get; set; }
 
@@ -34,9 +33,10 @@ namespace Modules.FileComparison
         )]
         public DataTable DestinationFilesTable { get; set; }
 
+        // Explain default mode when developed...
         [InputArgument(
-            Name = "Strategy Name",
-            Description = "The comparison mode to use. Supported values include 'ContentHash' and 'LastModified'."
+            Name = "Comparison strategy",
+            Description = "How the files in each data table should be compared. Supported values include by 'ContentHash' and by 'LastModified'. If not provided defaults to <not-implemented>"
         )]
         public string StrategyName { get; set; } = "DefaultStrategy";
 
@@ -44,7 +44,7 @@ namespace Modules.FileComparison
 
         [OutputArgument(
             Name = "Result Message",
-            Description = "Status message summarizing the comparison results."
+            Description = "Status message summarizing the comparison results or troubleshooting."
         )]
         public string ResultMessage { get; set; }
 
@@ -58,7 +58,7 @@ namespace Modules.FileComparison
 
         public override void Execute(ActionContext context)
         {
-            // Guard clauses to ensure input data is valid before processing
+            // Guard clauses to ensure data is valid before processing
             if (SourceFilesTable == null)
                 throw new ArgumentNullException(nameof(SourceFilesTable));
 
@@ -75,7 +75,7 @@ namespace Modules.FileComparison
             // Step 2: Select the appropriate comparison strategy based on the request
             var strategy = StrategyFactory.Create(request.ComparisonMode);
 
-            // Step 3: Run the comparison and get results
+            // Step 3: Run the comparison on the two tables and get results
             var comparisonService = new ComparisonService(strategy);
             List<ResultModel> results = comparisonService.Compare(request.Files);
 
@@ -83,7 +83,7 @@ namespace Modules.FileComparison
             FilesToUpload = ObjectToDataTableMapper.ToDataTable(results);
 
             // Step 5: Final output message for troubleshooting
-
+            // ....
 
             ResultMessage =
                 $"{FilesToUpload.Rows.Count} files identified for upload using strategy '{StrategyName}'.";

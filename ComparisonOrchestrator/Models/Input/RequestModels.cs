@@ -20,16 +20,17 @@ namespace Modules.FileComparison.Request
     {
         public string FileName { get; set; }
 
-        // ---- Single-value pathway ----
+        // ---- Single-value pathway
         /// Raw value provided by PAD for the current comparison mode (string form).
         public string Value { get; set; }
 
 
-        // ---- Multi-value pathway (for future expansion) ----
-        // Strongly-typed, optional fields ----
+        // ---- Multi-value pathway (for future expansion)
+        // Strongly-typed, optional fields
         public string ContentHash { get; set; }    
         public DateTime? LastModified { get; set; }          
         public int? Version { get; set; }  
+        //public string Json { get; set; }
     }
 }
 

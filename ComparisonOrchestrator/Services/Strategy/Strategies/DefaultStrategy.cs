@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Modules.FileComparison.Strategy.Strategies
 {
-    // Possible default strategy if we have can universally say what comparison to do ...
+    // Possible default strategy if we have can universally say what comparison to do first, second etc ... ??
     public class DefaultStrategy : IComparisonStrategy
     {
         public List<ResultModel> Compare(List<FilePair> files)

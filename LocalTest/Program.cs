@@ -26,6 +26,7 @@ namespace LocalTestHarness
 
             // 5. Dump results to console
             Console.WriteLine("=== Comparison Results ===");
+            Console.WriteLine("Comparison made of " + request.ComparisonMode);
             foreach (var r in results)
             {
                 Console.WriteLine(
