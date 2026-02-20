@@ -13,7 +13,7 @@ namespace Modules.FileComparison.Strategy.Strategies
 
             foreach (var pair in files)
             {
-                // Handle destination file missing
+                // Check 1: Handle destination file missing
                 if (pair.Destination == null)
                 {
                     results.Add(new ResultModel
@@ -26,7 +26,7 @@ namespace Modules.FileComparison.Strategy.Strategies
                     continue;
                 }
 
-                // Parse dates
+                // Check 2: Parse dates
                 DateTime srcDate = pair.Source.LastModified ?? DateTime.MinValue;
                 DateTime dstDate = pair.Destination.LastModified ?? DateTime.MinValue;
 
