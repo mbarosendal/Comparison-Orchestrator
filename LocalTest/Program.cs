@@ -1,10 +1,10 @@
-﻿using Modules.FileComparison.Engine;
-using Modules.FileComparison.Services;
-using Modules.FileComparison.Strategy;
-using System;
+﻿using ComparisonOrchestrator.Models.Output;
+using ComparisonOrchestrator.Services.Comparison;
+using ComparisonOrchestrator.Services.Mappers;
+using ComparisonOrchestrator.Services.Strategy;
 using System.Data;
 
-namespace LocalTestHarness
+namespace LocalTest
 {
     class Program
     {
@@ -73,7 +73,7 @@ namespace LocalTestHarness
         // ------------------------------------------------------------------
         // PRINT RESULTS HELPER
         // ------------------------------------------------------------------
-        static void PrintResults(System.Collections.Generic.List<Modules.FileComparison.Result.ResultModel> results)
+        static void PrintResults(System.Collections.Generic.List<ResultModel> results)
         {
             Console.WriteLine("\nFILE COMPARISON RESULTS:");
             Console.WriteLine("--------------------------------------------------------------");

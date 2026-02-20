@@ -1,9 +1,8 @@
-﻿using Modules.FileComparison.Request;
-using Modules.FileComparison.Result;
-using System;
+﻿using ComparisonOrchestrator.Models.Input;
+using ComparisonOrchestrator.Models.Output;
 using System.Collections.Generic;
 
-namespace Modules.FileComparison.Strategy.Strategies
+namespace ComparisonOrchestrator.Services.Strategy.Strategies
 {
     public class VersionStrategy : IComparisonStrategy
     {

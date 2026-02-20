@@ -1,9 +1,9 @@
-﻿using System;
+﻿using ComparisonOrchestrator.Models.Input;
+using ComparisonOrchestrator.Models.Output;
+using System;
 using System.Collections.Generic;
-using Modules.FileComparison.Request;
-using Modules.FileComparison.Result;
 
-namespace Modules.FileComparison.Strategy.Strategies
+namespace ComparisonOrchestrator.Services.Strategy.Strategies
 {
     public class LastModifiedStrategy : IComparisonStrategy
     {

@@ -1,8 +1,8 @@
-﻿using Modules.FileComparison.Request;
-using Modules.FileComparison.Result;
+﻿using ComparisonOrchestrator.Models.Input;
+using ComparisonOrchestrator.Models.Output;
 using System.Collections.Generic;
 
-namespace Modules.FileComparison.Strategy.Strategies
+namespace ComparisonOrchestrator.Services.Strategy.Strategies
 {
     // Possible default strategy if we have can universally say what comparison to do first, second etc ... ??
     public class DefaultStrategy : IComparisonStrategy

@@ -1,16 +1,15 @@
-﻿using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
+﻿using ComparisonOrchestrator.Models.Input;
+using ComparisonOrchestrator.Models.Output;
+using ComparisonOrchestrator.Services.Comparison;
+using ComparisonOrchestrator.Services.Mappers;
+using ComparisonOrchestrator.Services.Strategy;
+using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK.Attributes;
-using Modules.FileComparison.Engine;
-using Modules.FileComparison.Mappers;
-using Modules.FileComparison.Request;
-using Modules.FileComparison.Result;
-using Modules.FileComparison.Services;
-using Modules.FileComparison.Strategy;
 using System;
 using System.Collections.Generic;
 using System.Data;
 
-namespace Modules.FileComparison
+namespace ComparisonOrchestrator
 {
     [Action(
         Id = "CompareFilesOrchestrator",
@@ -19,7 +18,7 @@ namespace Modules.FileComparison
     )]
     public class Orchestrator : ActionBase
     {
-    //  Input arguments
+        //  Input arguments
 
         [InputArgument(
             Name = "Source Files Table",
@@ -40,7 +39,7 @@ namespace Modules.FileComparison
         )]
         public string StrategyName { get; set; } = "DefaultStrategy";
 
-    //  Output arguments
+        //  Output arguments
 
         [OutputArgument(
             Name = "Result Message",
@@ -54,7 +53,7 @@ namespace Modules.FileComparison
         )]
         public DataTable FilesToUpload { get; set; }
 
-    //  Execute (ENTRY POINT)
+        //  Execute (ENTRY POINT)
 
         public override void Execute(ActionContext context)
         {

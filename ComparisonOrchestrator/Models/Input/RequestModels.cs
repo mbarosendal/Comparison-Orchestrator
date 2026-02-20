@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Modules.FileComparison.Request
+namespace ComparisonOrchestrator.Models.Input
 {
     public class CompareRequest
     {
@@ -27,9 +27,9 @@ namespace Modules.FileComparison.Request
 
         // ---- Multi-value pathway (for future expansion)
         // Strongly-typed, optional fields
-        public string ContentHash { get; set; }    
-        public DateTime? LastModified { get; set; }          
-        public int? Version { get; set; }  
+        public string ContentHash { get; set; }
+        public DateTime? LastModified { get; set; }
+        public int? Version { get; set; }
         //public string Json { get; set; }
     }
 }

@@ -1,9 +1,9 @@
-﻿using System;
-using System.Data;
+﻿using ComparisonOrchestrator.Models.Input;
+using System;
 using System.Collections.Generic;
-using Modules.FileComparison.Request;
+using System.Data;
 
-namespace Modules.FileComparison.Services
+namespace ComparisonOrchestrator.Services.Mappers
 {
     public static class DataTableToObjectMapper
     {
@@ -24,7 +24,7 @@ namespace Modules.FileComparison.Services
                 // Look for the same file by name in the destination table
                 DataRow destRow = FindByName(tblDestination, srcFileName);
                 string destValue = destRow?["Value"]?.ToString();
-     
+
                 // Build a list of file pairs by name
                 var filePair = new FilePair
                 {

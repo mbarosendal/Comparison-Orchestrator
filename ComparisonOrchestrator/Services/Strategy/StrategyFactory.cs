@@ -1,13 +1,9 @@
-﻿using Modules.FileComparison.Request;
-using Modules.FileComparison.Result;
-using Modules.FileComparison.Strategy.Strategies;
-using System;
+﻿using ComparisonOrchestrator.Models.Input;
+using ComparisonOrchestrator.Models.Output;
+using ComparisonOrchestrator.Services.Strategy.Strategies;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Modules.FileComparison.Strategy
+namespace ComparisonOrchestrator.Services.Strategy
 {
 
     // Contract for all comparison strategies - each strategy must implement this interface
@@ -43,4 +39,4 @@ namespace Modules.FileComparison.Strategy
 
 
 
-    
+

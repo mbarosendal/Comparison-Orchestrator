@@ -1,4 +1,4 @@
-﻿namespace Modules.FileComparison.Result
+﻿namespace ComparisonOrchestrator.Models.Output
 {
     public class ResultModel
     {

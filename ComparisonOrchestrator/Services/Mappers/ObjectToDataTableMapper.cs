@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using ComparisonOrchestrator.Models.Output;
+using System.Collections.Generic;
 using System.Data;
 
-namespace Modules.FileComparison.Mappers
+namespace ComparisonOrchestrator.Services.Mappers
 {
     public static class ObjectToDataTableMapper
     {
-        public static DataTable ToDataTable(List<Result.ResultModel> results)
+        public static DataTable ToDataTable(List<ResultModel> results)
         {
             DataTable dt = new DataTable();
 
