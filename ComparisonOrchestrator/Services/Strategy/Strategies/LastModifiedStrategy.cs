@@ -1,7 +1,7 @@
-﻿using Modules.FileComparison.Request;
-using Modules.FileComparison.Result;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using Modules.FileComparison.Request;
+using Modules.FileComparison.Result;
 
 namespace Modules.FileComparison.Strategy.Strategies
 {
@@ -13,7 +13,7 @@ namespace Modules.FileComparison.Strategy.Strategies
 
             foreach (var pair in files)
             {
-                // Check 1: Handle destination file missing
+                // Case 1: Destination missing
                 if (pair.Destination == null)
                 {
                     results.Add(new ResultModel
@@ -26,22 +26,78 @@ namespace Modules.FileComparison.Strategy.Strategies
                     continue;
                 }
 
-                // Check 2: Parse dates
-                DateTime srcDate = pair.Source.LastModified ?? DateTime.MinValue;
-                DateTime dstDate = pair.Destination.LastModified ?? DateTime.MinValue;
+                // Try to parse raw values as datetime
+                var srcDate = ParseDate(pair.Source.Value);
+                var dstDate = ParseDate(pair.Destination.Value);
 
-                bool shouldUpload = srcDate > dstDate;
+                // Case 2: Missing timestamps
+                if (!srcDate.HasValue || !dstDate.HasValue)
+                {
+                    results.Add(new ResultModel
+                    {
+                        FileName = pair.FileName,
+                        FileExists = true,
+                        ShouldUpload = true, // conservative decision
+                        Reason = "Missing or invalid timestamp"
+                    });
+                    continue;
+                }
+
+                // Case 3: Compare timestamps
+                bool shouldUpload = srcDate.Value > dstDate.Value;
 
                 results.Add(new ResultModel
                 {
                     FileName = pair.FileName,
                     FileExists = true,
                     ShouldUpload = shouldUpload,
-                    Reason = shouldUpload ? "Newer file in source" : "Destination is up to date"
+                    Reason = shouldUpload
+                        ? "Source timestamp is newer"
+                        : "Destination is up to date"
                 });
             }
 
             return results;
+        }
+
+        // Different formats we can try to map the raw datetime to
+        private static readonly string[] SupportedFormats = new[]
+        {
+            "yyyy-MM-dd", // Dalux API format (no time of day supplied)
+            "yyyy-MM-ddTHH:mm:ss",
+            "yyyy-MM-dd HH:mm:ss",
+            "yyyy-MM-ddTHH:mm:ssZ",
+            "yyyy-MM-ddTHH:mm:ss.fffZ",
+            "dd.MM.yyyy HH:mm",
+            "dd.MM.yyyy, HH:mm",
+            "dd.MM.yyyy",
+            "dd/MM/yyyy HH:mm",
+            "dd/MM/yyyy",
+            "dd-MM-yyyy HH:mm",
+            "dd-MM-yyyy",
+            "MM/dd/yyyy HH:mm",
+            "MM/dd/yyyy",
+        };
+
+        private DateTime? ParseDate(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return null;
+
+            if (DateTime.TryParse(value,
+                                  System.Globalization.CultureInfo.InvariantCulture,
+                                  System.Globalization.DateTimeStyles.AllowWhiteSpaces,
+                                  out var dt))
+                return dt;
+
+            if (DateTime.TryParseExact(value,
+                                       SupportedFormats,
+                                       System.Globalization.CultureInfo.InvariantCulture,
+                                       System.Globalization.DateTimeStyles.AllowWhiteSpaces,
+                                       out dt))
+                return dt;
+
+            return null;
         }
     }
 }

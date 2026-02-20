@@ -15,7 +15,7 @@ namespace Modules.FileComparison
     [Action(
         Id = "CompareFilesOrchestrator",
         //Name = "File Comparison Orchestrator",
-        Description = "Compares two data tables with information about files using the selected comparison mode and returns results of the comparison."
+        Description = "Compares two data tables with information about files using the selected comparison strategy and returns results of the comparison."
     )]
     public class Orchestrator : ActionBase
     {
@@ -36,7 +36,7 @@ namespace Modules.FileComparison
         // Explain default mode when developed...
         [InputArgument(
             Name = "Comparison strategy",
-            Description = "How the files in each data table should be compared. Supported values include by 'ContentHash' and by 'LastModified'. If not provided defaults to <not-implemented>"
+            Description = "By what value the files in each data table should be compared. Supported values include comparison by: 'ContentHash' and by 'LastModified'. If not provided defaults to <not-implemented>"
         )]
         public string StrategyName { get; set; } = "DefaultStrategy";
 
