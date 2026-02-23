@@ -59,10 +59,16 @@ namespace ComparisonOrchestrator
         {
             // Guard clauses to ensure data is valid before processing
             if (SourceFilesTable == null)
+            { 
+                ResultMessage = "Source Files Table is null. Please provide a valid data table for source files.";
                 throw new ArgumentNullException(nameof(SourceFilesTable));
+            }
 
             if (DestinationFilesTable == null)
+            { 
+                ResultMessage = "Destination Files Table is null. Please provide a valid data table for destination files.";
                 throw new ArgumentNullException(nameof(DestinationFilesTable));
+            }
 
             // Step 1: Convert input data tables and strategy name into a structured request object for the comparison
             CompareRequest request = DataTableToObjectMapper.BuildRequest(
