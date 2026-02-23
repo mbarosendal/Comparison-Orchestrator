@@ -21,20 +21,20 @@ namespace ComparisonOrchestrator
         //  Input arguments
 
         [InputArgument(
-            Name = "Source Files Table",
+            Name = "SourceFilesTable",
             Description = "A data table representing files in the source folder. Must contain at least a FileName column and a Value column (containing values for .contentHash or .lastModified)."
         )]
         public DataTable SourceFilesTable { get; set; }
 
         [InputArgument(
-            Name = "Destination Files Table",
+            Name = "DestinationFilesTable",
             Description = "A data table representing files in the destination folder. Must contain the same structure as the Source Files Table."
         )]
         public DataTable DestinationFilesTable { get; set; }
 
-        // Explain default mode when developed...
+        // Explain default mode when developed... use DefaultValue("Developer") ?
         [InputArgument(
-            Name = "Comparison strategy",
+            Name = "ComparisonStrategy",
             Description = "By what value the files in each data table should be compared. Supported values include comparison by: 'ContentHash' and by 'LastModified'. If not provided defaults to <not-implemented>"
         )]
         public string StrategyName { get; set; } = "DefaultStrategy";
@@ -42,13 +42,13 @@ namespace ComparisonOrchestrator
         //  Output arguments
 
         [OutputArgument(
-            Name = "Result Message",
+            Name = "ResultMessage",
             Description = "Status message summarizing the comparison results or troubleshooting."
         )]
         public string ResultMessage { get; set; }
 
         [OutputArgument(
-            Name = "Files To Upload",
+            Name = "FilesToUpload",
             Description = "A data table containing files that require upload based on comparison results."
         )]
         public DataTable FilesToUpload { get; set; }
@@ -58,17 +58,27 @@ namespace ComparisonOrchestrator
         public override void Execute(ActionContext context)
         {
             // Guard clauses to ensure data is valid before processing
+            // throw ActionException to actually stop PAD execution and return message to user ?
             if (SourceFilesTable == null)
-            { 
+            {
                 ResultMessage = "Source Files Table is null. Please provide a valid data table for source files.";
                 throw new ArgumentNullException(nameof(SourceFilesTable));
             }
 
             if (DestinationFilesTable == null)
-            { 
+            {
                 ResultMessage = "Destination Files Table is null. Please provide a valid data table for destination files.";
                 throw new ArgumentNullException(nameof(DestinationFilesTable));
             }
+
+            List<string> supportedStrategies = new List<string> { "ContentHash", "LastModified" };
+
+            if (!supportedStrategies.Contains(StrategyName))
+            {
+                ResultMessage = $"Unsupported comparison strategy '{StrategyName}'. Supported strategies are: {string.Join(", ", supportedStrategies)}.";
+                throw new ArgumentException(ResultMessage, nameof(StrategyName));
+            }
+
 
             // Step 1: Convert input data tables and strategy name into a structured request object for the comparison
             CompareRequest request = DataTableToObjectMapper.BuildRequest(
@@ -90,8 +100,11 @@ namespace ComparisonOrchestrator
             // Step 5: Final output message for troubleshooting
             // ....
 
-            ResultMessage =
-                $"{FilesToUpload.Rows.Count} files identified for upload using strategy '{StrategyName}'.";
+            if (string.IsNullOrEmpty(ResultMessage))
+            {
+                ResultMessage =
+                    $"{FilesToUpload.Rows.Count} files identified for upload using comparison by '{StrategyName}'.";
+            }
         }
     }
 }
