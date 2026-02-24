@@ -71,11 +71,11 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
             "dd.MM.yyyy HH:mm",
             "dd.MM.yyyy, HH:mm",
             "dd.MM.yyyy",
-            "dd/MM/yyyy HH:mm",
+            "dd/MM/yyyy HH:mm", 
             "dd/MM/yyyy",
             "dd-MM-yyyy HH:mm",
             "dd-MM-yyyy",
-            "MM/dd/yyyy HH:mm",
+            "MM/dd/yyyy HH:mm", // The defalt PAD-format in data tables
             "MM/dd/yyyy",
         };
 
