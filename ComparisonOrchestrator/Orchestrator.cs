@@ -14,7 +14,7 @@ namespace ComparisonOrchestrator
     [Action(
         Id = "CompareFilesOrchestrator",
         //Name = "File Comparison Orchestrator",
-        Description = "Compares two data tables with information about files using the selected comparison strategy and returns results of the comparison."
+        Description = "Compares two data tables with files using the selected comparison strategy and returns a table with the results of the comparison."
     )]
     public class Orchestrator : ActionBase
     {
@@ -22,13 +22,15 @@ namespace ComparisonOrchestrator
 
         [InputArgument(
             Name = "SourceFilesTable",
-            Description = "A data table representing files in the source folder. Must contain at least a FileName column and a Value column (containing values for .contentHash or .lastModified)."
+            Description = "A data table representing files in the source folder. Must contain: " +
+            "\n- a \"FileName\" column with file names with or without the file extension" +
+            "\n- a \"Value\" column with values for the chosen comparison strategy"
         )]
         public DataTable SourceFilesTable { get; set; }
 
         [InputArgument(
             Name = "DestinationFilesTable",
-            Description = "A data table representing files in the destination folder. Must contain the same structure as the Source Files Table."
+            Description = "A data table representing files in the destination folder. Must contain the same structure as the SourceFilesTable."
         )]
         public DataTable DestinationFilesTable { get; set; }
 

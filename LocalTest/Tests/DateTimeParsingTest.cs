@@ -40,10 +40,16 @@ namespace LocalTest.Tests
             dt.Rows.Add("C.txt", "18.02.2026 22:38");               // EU
             dt.Rows.Add("D.txt", "02/18/2026 10:15 PM");            // US
             dt.Rows.Add("E.txt", "2026-02-18 14:00:00");            // ISO with space
-            dt.Rows.Add("F.txt", "20. feb 2026 17:24");              // Danish abbreviated
-            dt.Rows.Add("G.txt", "20. februar 2026, 17:24");         // full Danish
-            dt.Rows.Add("H.txt", "INVALID");                         // invalid
-            // test casing of FEB, trailing spaces, 
+            dt.Rows.Add("F.txt", "20. feb 2026 17:24");             // Danish abbreviated
+            dt.Rows.Add("G.txt", "20. februar 2026, 17:24");        // full Danish
+            dt.Rows.Add("H.txt", "INVALID");                        // source invalid format
+            dt.Rows.Add("I.txt", "2026-02-18 14:00:00");            // destination invalid format
+            dt.Rows.Add("J.txt", "19.02.2026 00:00 ");              // trailing space
+            dt.Rows.Add("K.txt", "19. FEB 2026 17:24");             // capital case vs lower case
+            dt.Rows.Add("L.txt", "2026-01-10");                     // missing destination file     
+            dt.Rows.Add("M.txt", "11. jan 2026");                   // cross format comparison
+            dt.Rows.Add("N.txt", "03-02-2026");                     // vague date format - DA format (DD.MM.YYYY): equals 3rd of February vs 2nd of March in destination
+            dt.Rows.Add("O.txt", "02-03-2026");                     // vague date format reversed
 
             return dt;
         }
@@ -58,14 +64,21 @@ namespace LocalTest.Tests
             dt.Columns.Add("FileName");
             dt.Columns.Add("Value");
 
-            dt.Rows.Add("A.txt", "2026-01-10");                     // source is newer          = should upload
-            dt.Rows.Add("B.txt", "2026-02-10T09:00:00");            // source is newer          = should upload
-            dt.Rows.Add("C.txt", "19.02.2026 00:00");               // source is older          = don't upload
-            dt.Rows.Add("D.txt", "02/18/2026 10:15 PM");            // same time                = don't upload
-            dt.Rows.Add("E.txt", "");                               // missing destination      = should upload
-            dt.Rows.Add("F.txt", "19. feb 2026 17:24");             // source is newer          = should upload
-            dt.Rows.Add("G.txt", "20. februar 2026, 17:24");        // same time                = don't upload
-                                                                    // H missing                = should upload
+            dt.Rows.Add("A.txt", "2026-01-10");                     // source is newer              = should upload
+            dt.Rows.Add("B.txt", "2026-02-10T09:00:00");            // source is newer              = should upload
+            dt.Rows.Add("C.txt", "19.02.2026 00:00");               // source is older              = don't upload
+            dt.Rows.Add("D.txt", "02/18/2026 10:15 PM");            // same time                    = don't upload
+            dt.Rows.Add("E.txt", "");                               // missing destination          = should upload
+            dt.Rows.Add("F.txt", "19. feb 2026 17:24");             // source is newer              = should upload
+            dt.Rows.Add("G.txt", "20. februar 2026, 17:24");        // same time                    = don't upload
+            dt.Rows.Add("H.txt", "2026-02-18");                     // invalid source format        = should upload
+            dt.Rows.Add("I.txt", "INVALID");                        // invalid destination format   = should upload
+            dt.Rows.Add("J.txt", "18.02.2026 00:00");               // trailing space in source     = should upload
+            dt.Rows.Add("K.txt", "19. feb 2026 16:24");             // different casing of "feb"    = should upload
+            dt.Rows.Add("", "2026-01-15");                          // missing destination file     = should upload
+            dt.Rows.Add("M.txt", "2026-01-10");                     // source is newer              = should upload
+            dt.Rows.Add("N.txt", "02-03-2026");                     // source is older              = don't upload (due to DA format)
+            dt.Rows.Add("O.txt", "03-02-2026");                     // source is newer              = should upload (due to DA format)
 
             return dt;
         }

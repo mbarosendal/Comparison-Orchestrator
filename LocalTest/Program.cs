@@ -8,9 +8,9 @@ namespace LocalTest
         {
             bool TestsChosen = false;
 
-            //ContentHashTest.Run(); TestsChosen = true;
+            ContentHashTest.Run(); TestsChosen = true;
 
-            DateTimeParsingTest.Run(); TestsChosen = true;
+            //DateTimeParsingTest.Run(); TestsChosen = true;
 
             if (!TestsChosen)
                 Console.WriteLine("Tests are commented out. Uncomment a test to run it.");

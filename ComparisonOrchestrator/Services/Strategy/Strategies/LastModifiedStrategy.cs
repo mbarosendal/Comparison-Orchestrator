@@ -27,8 +27,8 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 }
 
                 // Try to parse raw timestamps as datetime
-                var srcDate = StringToDateParser.Parse(pair.Source.Value);
-                var dstDate = StringToDateParser.Parse(pair.Destination.Value);
+                var srcDate = StringToDateTimeParser.Parse(pair.Source.Value);
+                var dstDate = StringToDateTimeParser.Parse(pair.Destination.Value);
 
                 // Case 2: Invalid or missing timestamps
                 if (!srcDate.HasValue || !dstDate.HasValue)
