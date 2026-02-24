@@ -39,7 +39,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     continue;
                 }
 
-                // Third check: Compare content hashes
+                // Case 3: Compare content hashes
                 bool match = pair.Source.Value.Trim().Equals(pair.Destination.Value.Trim(), StringComparison.OrdinalIgnoreCase);
 
                 results.Add(new ResultModel

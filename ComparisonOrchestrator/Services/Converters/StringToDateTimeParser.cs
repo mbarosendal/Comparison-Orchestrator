@@ -32,8 +32,8 @@ namespace ComparisonOrchestrator.Services.Converters
 
         // Standard Danish format is DD.MM.YYYY
         public static readonly string[] DanishFormats = {
-            "d. MMM yyyy HH:mm", // Dalux UI format (e.g "20. feb 2026 17:24")
-            "d. MMM yyyy, HH:mm",
+            "d. MMM yyyy HH:mm",
+            "d. MMM yyyy, HH:mm", // Dalux UI format (e.g "20. feb 2026, 17:24")
             "dd. MMM yyyy HH:mm",
             "dd. MMM yyyy, HH:mm",
 

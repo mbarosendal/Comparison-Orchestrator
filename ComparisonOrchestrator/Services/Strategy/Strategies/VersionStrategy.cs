@@ -26,8 +26,11 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 }
 
                 // 2) Parse integer versions from Value
+
+
                 if (!TryParseInt(pair.Source?.Value, out var srcVer) ||
                     !TryParseInt(pair.Destination?.Value, out var dstVer))
+                    
                 {
                     results.Add(new ResultModel
                     {

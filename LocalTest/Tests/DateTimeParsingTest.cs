@@ -50,6 +50,7 @@ namespace LocalTest.Tests
             dt.Rows.Add("M.txt", "11. jan 2026");                   // cross format comparison
             dt.Rows.Add("N.txt", "03-02-2026");                     // vague date format - DA format (DD.MM.YYYY): equals 3rd of February vs 2nd of March in destination
             dt.Rows.Add("O.txt", "02-03-2026");                     // vague date format reversed
+            dt.Rows.Add("P .txt ", "2026-02-19T14:35:22Z");         // trailing space in filename should be considered a different file
 
             return dt;
         }
@@ -77,8 +78,9 @@ namespace LocalTest.Tests
             dt.Rows.Add("K.txt", "19. feb 2026 16:24");             // different casing of "feb"    = should upload
             dt.Rows.Add("", "2026-01-15");                          // missing destination file     = should upload
             dt.Rows.Add("M.txt", "2026-01-10");                     // source is newer              = should upload
-            dt.Rows.Add("N.txt", "02-03-2026");                     // source is older              = don't upload (due to DA format)
+            dt.Rows.Add("N.txt", "02-03-2026");                     // source is older              = don't upload (due to DA format)               should Danish format be prioritized? Probably
             dt.Rows.Add("O.txt", "03-02-2026");                     // source is newer              = should upload (due to DA format)
+            dt.Rows.Add("P.txt", "2026-02-18T14:35:22Z");           // source is newer              = should upload                                 should trailing spaces in filename be trimmed? Probably not?
 
             return dt;
         }
