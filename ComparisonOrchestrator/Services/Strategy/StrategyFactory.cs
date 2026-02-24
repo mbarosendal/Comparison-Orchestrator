@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace ComparisonOrchestrator.Services.Strategy
 {
 
-    // Contract for all comparison strategies - each strategy must implement this interface
+    // Interface for all comparison strategies - each strategy must implement this contract
     public interface IComparisonStrategy
     {
         List<ResultModel> Compare(List<FilePair> files);

@@ -1,6 +1,6 @@
 ﻿using ComparisonOrchestrator.Models.Input;
 using ComparisonOrchestrator.Models.Output;
-using System;
+using ComparisonOrchestrator.Services.Converters;
 using System.Collections.Generic;
 
 namespace ComparisonOrchestrator.Services.Strategy.Strategies
@@ -13,7 +13,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
 
             foreach (var pair in files)
             {
-                // Case 1: Destination missing
+                // Case 1: Destination file is missing
                 if (pair.Destination == null)
                 {
                     results.Add(new ResultModel
@@ -26,24 +26,24 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     continue;
                 }
 
-                // Try to parse raw values as datetime
-                var srcDate = ParseDate(pair.Source.Value);
-                var dstDate = ParseDate(pair.Destination.Value);
+                // Try to parse raw timestamps as datetime
+                var srcDate = StringToDateTimeParser.Parse(pair.Source.Value);
+                var dstDate = StringToDateTimeParser.Parse(pair.Destination.Value);
 
-                // Case 2: Missing timestamps
+                // Case 2: Invalid or missing timestamps
                 if (!srcDate.HasValue || !dstDate.HasValue)
                 {
                     results.Add(new ResultModel
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        ShouldUpload = true, // conservative decision
+                        ShouldUpload = true,
                         Reason = "Missing or invalid timestamp"
                     });
                     continue;
                 }
 
-                // Case 3: Compare timestamps
+                // Case 3: Compare timestamps to determine if upload is needed
                 bool shouldUpload = srcDate.Value > dstDate.Value;
 
                 results.Add(new ResultModel
@@ -58,46 +58,6 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
             }
 
             return results;
-        }
-
-        // Different formats we can try to map the raw datetime to
-        private static readonly string[] SupportedFormats = new[]
-        {
-            "yyyy-MM-dd", // Dalux API format (no time of day supplied)
-            "yyyy-MM-ddTHH:mm:ss",
-            "yyyy-MM-dd HH:mm:ss",
-            "yyyy-MM-ddTHH:mm:ssZ",
-            "yyyy-MM-ddTHH:mm:ss.fffZ",
-            "dd.MM.yyyy HH:mm",
-            "dd.MM.yyyy, HH:mm",
-            "dd.MM.yyyy",
-            "dd/MM/yyyy HH:mm", 
-            "dd/MM/yyyy",
-            "dd-MM-yyyy HH:mm",
-            "dd-MM-yyyy",
-            "MM/dd/yyyy HH:mm", // The defalt PAD-format in data tables
-            "MM/dd/yyyy",
-        };
-
-        private DateTime? ParseDate(string value)
-        {
-            if (string.IsNullOrWhiteSpace(value))
-                return null;
-
-            if (DateTime.TryParse(value,
-                                  System.Globalization.CultureInfo.InvariantCulture,
-                                  System.Globalization.DateTimeStyles.AllowWhiteSpaces,
-                                  out var dt))
-                return dt;
-
-            if (DateTime.TryParseExact(value,
-                                       SupportedFormats,
-                                       System.Globalization.CultureInfo.InvariantCulture,
-                                       System.Globalization.DateTimeStyles.AllowWhiteSpaces,
-                                       out dt))
-                return dt;
-
-            return null;
         }
     }
 }
