@@ -1,0 +1,94 @@
+﻿using ComparisonOrchestrator.Models.Output;
+using ComparisonOrchestrator.Services.Comparison;
+using ComparisonOrchestrator.Services.Converters;
+using ComparisonOrchestrator.Services.Strategy;
+using System;
+using System.Data;
+
+namespace LocalTest.Tests
+{
+    public static class DateTimeParsingTest
+    {
+        public static void Run()
+        {
+            Console.WriteLine("=== RUNNING LASTMODIFIED STRATEGY DATETIME PARSING TEST ===");
+
+            DataTable src = BuildSourceTable();
+            DataTable dst = BuildDestinationTable();
+
+            var request = DataTableToObjectMapper.BuildRequest(src, dst, "LastModified");
+            var strategy = StrategyFactory.Create(request.ComparisonMode);
+
+            var service = new ComparisonService(strategy);
+            var results = service.Compare(request.Files);
+
+            PrintResults(results);
+        }
+
+        // ---------------------------------------------------------
+        // BUILD MOCK SOURCE TABLE
+        // ---------------------------------------------------------
+
+        private static DataTable BuildSourceTable()
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("FileName");
+            dt.Columns.Add("Value");
+                        
+            dt.Rows.Add("A.txt", "2026-02-18");                     // ISO
+            dt.Rows.Add("B.txt", "2026-02-18T14:35:22");            // ISO-T
+            dt.Rows.Add("C.txt", "18.02.2026 22:38");               // EU
+            dt.Rows.Add("D.txt", "02/18/2026 10:15 PM");            // US
+            dt.Rows.Add("E.txt", "2026-02-18 14:00:00");            // ISO with space
+            dt.Rows.Add("F.txt", "20. feb 2026 17:24");              // Danish abbreviated
+            dt.Rows.Add("G.txt", "20. februar 2026, 17:24");         // full Danish
+            dt.Rows.Add("H.txt", "INVALID");                         // invalid
+            // test casing of FEB, trailing spaces, 
+
+            return dt;
+        }
+
+        // ---------------------------------------------------------
+        // BUILD MOCK DESTINATION TABLE
+        // ---------------------------------------------------------
+
+        private static DataTable BuildDestinationTable()
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("FileName");
+            dt.Columns.Add("Value");
+
+            dt.Rows.Add("A.txt", "2026-01-10");                     // source is newer          = should upload
+            dt.Rows.Add("B.txt", "2026-02-10T09:00:00");            // source is newer          = should upload
+            dt.Rows.Add("C.txt", "19.02.2026 00:00");               // source is older          = don't upload
+            dt.Rows.Add("D.txt", "02/18/2026 10:15 PM");            // same time                = don't upload
+            dt.Rows.Add("E.txt", "");                               // missing destination      = should upload
+            dt.Rows.Add("F.txt", "19. feb 2026 17:24");             // source is newer          = should upload
+            dt.Rows.Add("G.txt", "20. februar 2026, 17:24");        // same time                = don't upload
+                                                                    // H missing                = should upload
+
+            return dt;
+        }
+
+        // ---------------------------------------------------------
+        // PRINT RESULTS
+        // ---------------------------------------------------------
+
+        private static void PrintResults(
+            System.Collections.Generic.List<ResultModel> results)
+        {
+            Console.WriteLine("\nRESULTS:");
+            Console.WriteLine("--------------------------------------------------------------");
+            Console.WriteLine($"{"FileName",-20} | {"Exists",-6} | {"Upload",-6} | Reason");
+            Console.WriteLine("--------------------------------------------------------------");
+
+            foreach (var r in results)
+            {
+                Console.WriteLine(
+                    $"{r.FileName,-20} | {r.FileExists,-6} | {r.ShouldUpload,-6} | {r.Reason}");
+            }
+
+            Console.WriteLine("--------------------------------------------------------------");
+        }
+    }
+}

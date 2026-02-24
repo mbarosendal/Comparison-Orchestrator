@@ -13,7 +13,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
 
             foreach (var pair in files)
             {
-                // First check: Handle destination file missing
+                // Case 1: Handle destination file missing
                 if (pair.Destination == null)
                 {
                     results.Add(new ResultModel
@@ -26,7 +26,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     continue;
                 }
 
-                // Second check: Handle content hashes missing
+                // Case 2: Handle content hashes missing
                 if (string.IsNullOrWhiteSpace(pair.Source.Value) || string.IsNullOrWhiteSpace(pair.Destination.Value))
                 {
                     results.Add(new ResultModel
@@ -39,7 +39,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     continue;
                 }
 
-                // Third check: Compare content hashes
+                // Case 3: Compare content hashes
                 bool match = pair.Source.Value.Equals(pair.Destination.Value, StringComparison.OrdinalIgnoreCase);
 
                 results.Add(new ResultModel

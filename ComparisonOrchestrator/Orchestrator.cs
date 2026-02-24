@@ -1,7 +1,7 @@
 ﻿using ComparisonOrchestrator.Models.Input;
 using ComparisonOrchestrator.Models.Output;
 using ComparisonOrchestrator.Services.Comparison;
-using ComparisonOrchestrator.Services.Mappers;
+using ComparisonOrchestrator.Services.Converters;
 using ComparisonOrchestrator.Services.Strategy;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK.Attributes;

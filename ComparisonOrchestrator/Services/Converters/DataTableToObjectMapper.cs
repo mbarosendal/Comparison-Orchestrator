@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 
-namespace ComparisonOrchestrator.Services.Mappers
+namespace ComparisonOrchestrator.Services.Converters
 {
     public static class DataTableToObjectMapper
     {

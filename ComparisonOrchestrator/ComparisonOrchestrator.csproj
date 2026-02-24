@@ -47,15 +47,16 @@
     <Compile Include="Orchestrator.cs" />
     <Compile Include="Models\Output\ResultModel.cs" />
     <Compile Include="Services\Comparison\ComparisonService.cs" />
+    <Compile Include="Services\Converters\StringToDateParser.cs" />
     <Compile Include="Services\Strategy\Strategies\VersionStrategy.cs" />
     <Compile Include="Services\Strategy\StrategyFactory.cs" />
     <Compile Include="Services\Strategy\Strategies\ContentHashStrategy.cs" />
     <Compile Include="Services\Strategy\Strategies\DefaultStrategy.cs" />
     <Compile Include="Services\Strategy\Strategies\LastModifiedStrategy.cs" />
-    <Compile Include="Services\Mappers\DataTableToObjectMapper.cs" />
+    <Compile Include="Services\Converters\DataTableToObjectMapper.cs" />
     <Compile Include="Models\Input\RequestModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Services\Mappers\ObjectToDataTableMapper.cs" />
+    <Compile Include="Services\Converters\ObjectToDataTableMapper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
