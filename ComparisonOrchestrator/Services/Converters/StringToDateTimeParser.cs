@@ -64,7 +64,7 @@ namespace ComparisonOrchestrator.Services.Converters
 
         // Standard US format is MM/DD/YYYY
         public static readonly string[] UsFormats = {
-            "M/d/yyyy h:mm:ss tt", // Power Automate datatable format
+            "M/d/yyyy h:mm:ss tt", // Power Automate data table format
             "M/d/yyyy h:mm tt",
             "MM/dd/yyyy h:mm:ss tt",
             "MM/dd/yyyy h:mm tt",
@@ -82,7 +82,7 @@ namespace ComparisonOrchestrator.Services.Converters
                 out var dt))
                 return dt;
 
-            // Prioritize Danish formats over US formats? This means 02/03/2026 will be 2nd of March, 2026 (DA), not 3rd of February, 2026 (US) - otherwise switch this and the next condition, or make a new PAD input argument to decide?
+            // Prioritize Danish formats over US formats? This means 02/03/2026 will be 2nd of March, 2026 (DA), not 3rd of February, 2026 (US) - otherwise switch this and the next condition to change priority
             if (DateTime.TryParseExact(value, DanishFormats, Da,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out dt))
