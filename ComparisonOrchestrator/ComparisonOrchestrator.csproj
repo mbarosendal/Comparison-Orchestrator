@@ -48,7 +48,7 @@
     <Compile Include="Models\Output\ResultModel.cs" />
     <Compile Include="Services\Comparison\ComparisonService.cs" />
     <Compile Include="Services\Converters\StringToDateTimeParser.cs" />
-    <Compile Include="Services\Converters\VersionValueParser.cs" />
+    <Compile Include="Services\Converters\StringToVersionParser.cs" />
     <Compile Include="Services\Strategy\Strategies\_StrategyTemplate.cs" />
     <Compile Include="Services\Strategy\Strategies\VersionStrategy.cs" />
     <Compile Include="Services\Strategy\StrategyFactory.cs" />

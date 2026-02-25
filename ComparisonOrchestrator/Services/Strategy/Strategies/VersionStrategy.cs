@@ -1,5 +1,6 @@
 ﻿using ComparisonOrchestrator.Models.Input;
 using ComparisonOrchestrator.Models.Output;
+using ComparisonOrchestrator.Services.Converters;
 using System.Collections.Generic;
 
 namespace ComparisonOrchestrator.Services.Strategy.Strategies
@@ -12,7 +13,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
 
             foreach (var pair in files)
             {
-                // 1) Destination missing = upload
+                // Case 1: Handle destination file missing
                 if (pair.Destination == null)
                 {
                     results.Add(new ResultModel
@@ -20,30 +21,50 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                         FileName = pair.FileName,
                         FileExists = false,
                         ShouldUpload = true,
-                        Reason = "File missing in destination"
+                        Reason = "Destination missing"
                     });
                     continue;
                 }
 
-                // 2) Parse integer versions from Value
+                var srcRaw = pair.Source.Value?.Trim();
+                var dstRaw = pair.Destination.Value?.Trim();
 
-
-                if (!TryParseInt(pair.Source?.Value, out var srcVer) ||
-                    !TryParseInt(pair.Destination?.Value, out var dstVer))
-                    
+                // Case 2: Handle missing or invalid version values
+                if (string.IsNullOrWhiteSpace(srcRaw) || string.IsNullOrWhiteSpace(dstRaw))
                 {
                     results.Add(new ResultModel
                     {
                         FileName = pair.FileName,
                         FileExists = true,
                         ShouldUpload = true,
-                        Reason = "Missing or invalid version"
+                        Reason = "Missing or invalid version value"
                     });
                     continue;
                 }
 
-                // 3) Compare: upload if source version is higher
-                bool shouldUpload = srcVer > dstVer;
+                // Detect the type of version (integer, decimal, letter, dotted) for both source and destination
+                var srcKind = StringToVersionParser.DetectType(srcRaw);
+                var dstKind = StringToVersionParser.DetectType(dstRaw);
+
+                // If version types are different we cannot compare, so upload to be safe
+                if (srcKind != dstKind ||
+                    srcKind == VersionType.Unknown)
+                {
+                    results.Add(new ResultModel
+                    {
+                        FileName = pair.FileName,
+                        FileExists = true,
+                        ShouldUpload = true,
+                        Reason = "Version types differ or unsupported"
+                    });
+                    continue;
+                }
+
+                var srcVal = StringToVersionParser.ParseValue(srcRaw, srcKind);
+                var dstVal = StringToVersionParser.ParseValue(dstRaw, dstKind);
+
+                int cmp = StringToVersionParser.Compare(srcVal, dstVal, srcKind);
+                bool shouldUpload = cmp > 0;
 
                 results.Add(new ResultModel
                 {
@@ -51,22 +72,12 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     FileExists = true,
                     ShouldUpload = shouldUpload,
                     Reason = shouldUpload
-                                 ? $"Source version {srcVer} > {dstVer}"
-                                 : $"Destination is up to date ({dstVer})"
+                        ? "Source version is newer"
+                        : (cmp == 0 ? "Versions are equal" : "Destination is newer")
                 });
             }
 
             return results;
-        }
-
-        private static bool TryParseInt(string raw, out int value)
-        {
-            if (string.IsNullOrWhiteSpace(raw))
-            {
-                value = default;
-                return false;
-            }
-            return int.TryParse(raw.Trim(), out value);
         }
     }
 }
