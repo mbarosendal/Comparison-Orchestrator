@@ -23,7 +23,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                         ShouldUpload = true,
                         Reason = "File missing in destination"
                     });
-                    continue;
+                    continue; // always 'continue' to next file pair after handling a case, as we have determined the result for this pair
                 }
 
                 // Case 2: Define any additional comparison logic as needed (e.g., compare file sizes, timestamps, etc.) and the resulting ShouldUpload and Reason values to the results-list based on that logic.

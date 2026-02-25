@@ -19,25 +19,31 @@ namespace ComparisonOrchestrator.Services.Converters
 
         public static VersionType DetectType(string raw)
         {
+            // Check for null, empty, or whitespace input first to avoid unnecessary processing
             if (string.IsNullOrWhiteSpace(raw))
                 return VersionType.Unknown;
 
             raw = raw.Trim();
 
+            // Check if it's a single letter (e.g., "A", "b"). This is done first to avoid misclassifying single-character versions as integers or decimals
             if (raw.Length == 1 && char.IsLetter(raw[0]))
                 return VersionType.Letter;
 
+            // Try to parse as a dotted version (e.g., "1.0.0"). This is done before numeric parsing to avoid misclassifying versions like "1.0" as decimals
             if (Version.TryParse(raw, out _))
                 return VersionType.DottedVersion;
 
+            // Try to parse as integer or decimal using both invariant and Danish cultures, since the input might be in either format
             if (long.TryParse(raw, NumberStyles.Integer, Inv, out _) ||
                 long.TryParse(raw, NumberStyles.Integer, Da, out _))
                 return VersionType.Integer;
 
+            // Try to parse as decimal using both invariant and Danish cultures, since the input might be in either format
             if (decimal.TryParse(raw, NumberStyles.Number, Inv, out _) ||
                 decimal.TryParse(raw, NumberStyles.Number, Da, out _))
                 return VersionType.Decimal;
 
+            // If none of the above checks succeeded, we classify it as Unknown
             return VersionType.Unknown;
         }
 

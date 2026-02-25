@@ -43,35 +43,37 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 }
 
                 // Detect the type of version (integer, decimal, letter, dotted) for both source and destination
-                var srcKind = StringToVersionParser.DetectType(srcRaw);
-                var dstKind = StringToVersionParser.DetectType(dstRaw);
+                VersionType srcType = StringToVersionParser.DetectType(srcRaw);
+                VersionType dstType = StringToVersionParser.DetectType(dstRaw);
 
-                // If version types are different we cannot compare, so upload to be safe
-                if (srcKind != dstKind ||
-                    srcKind == VersionType.Unknown)
+                // Case 3: Check if the detected types are different from each other or unsupported
+                if (srcType != dstType ||
+                    srcType == VersionType.Unknown)
                 {
                     results.Add(new ResultModel
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        ShouldUpload = true,
-                        Reason = "Version types differ or unsupported"
+                        ShouldUpload = true, // Upload to be safe??
+                        Reason = $"Version types differ or unsupported (Src is {srcType.ToString()} and Dst is {dstType.ToString()}" // Too much info?
                     });
                     continue;
                 }
 
-                var srcVal = StringToVersionParser.ParseValue(srcRaw, srcKind);
-                var dstVal = StringToVersionParser.ParseValue(dstRaw, dstKind);
+                // Try to parse the version values based on their detected type
+                var srcVal = StringToVersionParser.ParseValue(srcRaw, srcType);
+                var dstVal = StringToVersionParser.ParseValue(dstRaw, dstType);
 
-                int cmp = StringToVersionParser.Compare(srcVal, dstVal, srcKind);
-                bool shouldUpload = cmp > 0;
+                // Try to compare the version values with CompareTo() which returns int = >0 for source newer, <0 for destination newer, 0 for equal
+                int cmp = StringToVersionParser.Compare(srcVal, dstVal, srcType);
+                bool isSourceNewer = cmp > 0; 
 
                 results.Add(new ResultModel
                 {
                     FileName = pair.FileName,
                     FileExists = true,
-                    ShouldUpload = shouldUpload,
-                    Reason = shouldUpload
+                    ShouldUpload = isSourceNewer,
+                    Reason = isSourceNewer
                         ? "Source version is newer"
                         : (cmp == 0 ? "Versions are equal" : "Destination is newer")
                 });
