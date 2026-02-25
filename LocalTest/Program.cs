@@ -9,11 +9,11 @@ namespace LocalTest
         {
             bool TestsChosen = false;
 
-            //ContentHashTest.Run(); TestsChosen = true;
+            ContentHashTest.Run(); TestsChosen = true;
 
             //DateTimeParsingTest.Run(); TestsChosen = true;
 
-            VersionTest.Run(); TestsChosen = true;
+            //VersionTest.Run(); TestsChosen = true;
 
 
             if (!TestsChosen)
