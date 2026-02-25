@@ -3,10 +3,10 @@ using System.Globalization;
 
 public enum VersionType
 {
-    Letter,
-    Integer,
-    Decimal,
-    DottedVersion,
+    Letter, // e.g., "A", "b"
+    Integer, // e.g., "1", "42"
+    Decimal, // e.g. , "1.0", "2,5" (both period and comma should be supported)
+    DottedVersion, // e.g. "1.0.0", "2.5.1"
     Unknown
 }
 
@@ -17,6 +17,7 @@ namespace ComparisonOrchestrator.Services.Converters
         private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
         private static readonly CultureInfo Da = new CultureInfo("da-DK");
 
+        // Step 1: Detect the type of version string (Letter, Integer, Decimal, DottedVersion, or Unknown)
         public static VersionType DetectType(string raw)
         {
             // Check for null, empty, or whitespace input first to avoid unnecessary processing
@@ -34,8 +35,8 @@ namespace ComparisonOrchestrator.Services.Converters
                 return VersionType.DottedVersion;
 
             // Try to parse as integer or decimal using both invariant and Danish cultures, since the input might be in either format
-            if (long.TryParse(raw, NumberStyles.Integer, Inv, out _) ||
-                long.TryParse(raw, NumberStyles.Integer, Da, out _))
+            if (int.TryParse(raw, NumberStyles.Integer, Inv, out _) ||
+                int.TryParse(raw, NumberStyles.Integer, Da, out _))
                 return VersionType.Integer;
 
             // Try to parse as decimal using both invariant and Danish cultures, since the input might be in either format
@@ -47,6 +48,7 @@ namespace ComparisonOrchestrator.Services.Converters
             return VersionType.Unknown;
         }
 
+        // Step 2: Parse the version string into its appropriate type based on the detected VersionType
         public static object? ParseValue(string raw, VersionType kind)
         {
             raw = raw.Trim();
@@ -54,31 +56,32 @@ namespace ComparisonOrchestrator.Services.Converters
             return kind switch
             {
                 VersionType.Letter =>
-                    raw[0], // char
+                    raw[0], // Already confirmed to be a single letter in DetectType, so we can safely take the first character without parsing
 
                 VersionType.Integer =>
-                    long.TryParse(raw, NumberStyles.Integer, Inv, out var i1)
-                        ? i1
-                        : long.Parse(raw, Da),
+                    int.TryParse(raw, NumberStyles.Integer, Inv, out var parsedInt)
+                        ? parsedInt
+                        : int.Parse(raw, Da),
 
                 VersionType.Decimal =>
-                    decimal.TryParse(raw, NumberStyles.Number, Inv, out var d1)
-                        ? d1
+                    decimal.TryParse(raw, NumberStyles.Number, Inv, out var parsedDecimal)
+                        ? parsedDecimal
                         : decimal.Parse(raw, NumberStyles.Number, Da),
 
                 VersionType.DottedVersion =>
-                    Version.TryParse(raw, out var v) ? v : null,
+                    Version.TryParse(raw, out var parsedVersion) ? parsedVersion : null,
 
                 _ => null
             };
         }
 
+        // Step 3: Compare two parsed version values based on their VersionType - assuming that the inputs are already parsed into their correct types
         public static int Compare(object a, object b, VersionType kind)
         {
             return kind switch
             {
                 VersionType.Letter => ((char)a).CompareTo((char)b),
-                VersionType.Integer => ((long)a).CompareTo((long)b),
+                VersionType.Integer => ((int)a).CompareTo((int)b),
                 VersionType.Decimal => ((decimal)a).CompareTo((decimal)b),
                 VersionType.DottedVersion => ((Version)a).CompareTo((Version)b),
                 _ => StringComparer.OrdinalIgnoreCase.Compare(a.ToString(), b.ToString())

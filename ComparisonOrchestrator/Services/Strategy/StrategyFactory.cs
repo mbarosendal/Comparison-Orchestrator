@@ -27,8 +27,8 @@ namespace ComparisonOrchestrator.Services.Strategy
                     return new ContentHashStrategy();
                 case "lastmodified":
                     return new LastModifiedStrategy();
-                //case "version":                           // Example of adding a new strategy: Add the switch case here, then add the new strategy class (e.g. "VersionStrategy)" to the Strategies folder with rules for the comparison.
-                //    return new VersionStrategy();   
+                case "version":                        
+                    return new VersionStrategy();
                 default:
                     return new DefaultStrategy();
             }
