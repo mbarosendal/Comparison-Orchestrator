@@ -55,7 +55,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                         FileName = pair.FileName,
                         FileExists = true,
                         ShouldUpload = true, // Upload to be safe??
-                        Reason = $"Version types differ or unsupported (Src is {srcType.ToString()} and Dst is {dstType.ToString()}" // Too much info?
+                        Reason = $"Version types differ or unsupported (found {srcType.ToString()} and {dstType.ToString()})"
                     });
                     continue;
                 }
@@ -75,7 +75,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     ShouldUpload = isSourceNewer,
                     Reason = isSourceNewer
                         ? "Source version is newer"
-                        : (cmp == 0 ? "Versions are equal" : "Destination is newer")
+                        : (cmp == 0 ? "Versions are equal" : "Destination version is newer")
                 });
             }
 

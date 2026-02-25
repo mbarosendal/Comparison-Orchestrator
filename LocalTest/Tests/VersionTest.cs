@@ -49,13 +49,13 @@ namespace LocalTest.Tests
 
             // DECIMAL CASES
             dt.Rows.Add("I.txt", "1.22");       // dot decimal (English format)
-            dt.Rows.Add("J.txt", "1,50");       // comma decimal (Danish format)
+            dt.Rows.Add("J.txt", "1,30");       // comma decimal (Danish format)
             dt.Rows.Add("K.txt", "2.0");        // decimal equivalent to integer but treated as decimal
             dt.Rows.Add("L.txt", "3,10 ");      // trailing space
 
             // DOTTED VERSION CASES
             dt.Rows.Add("M.txt", "1.2");       // basic dotted version
-            dt.Rows.Add("N.txt", "3.10");      // 3.10 should be bigger than 3.2, because 3 is the major version and 10 is the minor version, and 10 > 2
+            dt.Rows.Add("N.txt", "3.10");      // 3.10 should be bigger than 3.2 (?), because 3 is the major version and 10 is the minor version, and 10 > 2
             dt.Rows.Add("O.txt", "3.2.1");     // multi-segment
             dt.Rows.Add("P.txt", "4.0.0.0");   // 4.0.0.0 should be equal to 4.0.0
 
@@ -88,7 +88,7 @@ namespace LocalTest.Tests
             // INTEGER CASES
             dt.Rows.Add("E.txt", "2");          // source is older          = don't upload
             dt.Rows.Add("F.txt", "3");          // source is newer          = should upload
-            dt.Rows.Add("G.txt", "3");          // equal                    = don't upload
+            dt.Rows.Add("G.txt", "00003");      // equal                    = don't upload
             dt.Rows.Add("H.txt", "4999999999"); // source is newer          = should upload
 
             // DECIMAL CASES
@@ -104,7 +104,7 @@ namespace LocalTest.Tests
             dt.Rows.Add("P.txt", "4.0.0");      // equal                    = don't upload
 
             // MISMATCH / INVALID CASES
-            dt.Rows.Add("Q.txt", "A");          
+            dt.Rows.Add("Q.txt", "A");          // when in doubt            = should upload
             dt.Rows.Add("R.txt", "3.2");        
             dt.Rows.Add("S.txt", "2");          
             dt.Rows.Add("T.txt", "anything");   

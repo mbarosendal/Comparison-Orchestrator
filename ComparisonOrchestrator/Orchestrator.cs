@@ -21,6 +21,7 @@ namespace ComparisonOrchestrator
         //  Input arguments
 
         [InputArgument(
+            Order = 1,
             Name = "SourceFilesTable",
             Description = "A data table representing files in the source folder. Must contain: " +
             "\n- a \"FileName\" column with file names with or without the file extension" +
@@ -29,6 +30,7 @@ namespace ComparisonOrchestrator
         public DataTable SourceFilesTable { get; set; }
 
         [InputArgument(
+            Order = 2,
             Name = "DestinationFilesTable",
             Description = "A data table representing files in the destination folder. Must contain the same structure as the SourceFilesTable."
         )]
