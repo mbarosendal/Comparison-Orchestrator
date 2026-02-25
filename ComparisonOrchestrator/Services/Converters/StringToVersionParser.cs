@@ -56,7 +56,7 @@ namespace ComparisonOrchestrator.Services.Converters
             return kind switch
             {
                 VersionType.Letter =>
-                    raw[0], // Already confirmed to be a single letter in DetectType, so we can safely take the first character without parsing
+                   char.ToLower(raw[0]), // Already confirmed to be a single letter in DetectType, so we don't need to parse, but we convert to lowercase for case-insensitive comparison, so version "A" and "a" are treated as equal
 
                 VersionType.Integer =>
                     int.TryParse(raw, NumberStyles.Integer, Inv, out var parsedInt)

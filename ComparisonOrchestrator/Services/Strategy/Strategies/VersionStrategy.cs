@@ -55,7 +55,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                         FileName = pair.FileName,
                         FileExists = true,
                         ShouldUpload = true, // Upload to be safe??
-                        Reason = $"Version types differ or unsupported (found {srcType.ToString()} and {dstType.ToString()})"
+                        Reason = $"Version types differ or unsupported ({srcType.ToString()} & {dstType.ToString()})"
                     });
                     continue;
                 }
@@ -63,6 +63,8 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 // Try to parse the version values based on their detected type
                 var srcVal = StringToVersionParser.ParseValue(srcRaw, srcType);
                 var dstVal = StringToVersionParser.ParseValue(dstRaw, dstType);
+
+                // Add null check in cae ParseValue() fails to parse the value for some reason?
 
                 // Try to compare the version values with CompareTo() which returns int = >0 for source newer, <0 for destination newer, 0 for equal
                 int cmp = StringToVersionParser.Compare(srcVal, dstVal, srcType);

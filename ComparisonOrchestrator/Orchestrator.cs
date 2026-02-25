@@ -9,6 +9,13 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 
+public enum StrategyType
+{
+    ContentHash,
+    LastModified,
+    Version
+}
+
 namespace ComparisonOrchestrator
 {
     [Action(
@@ -38,6 +45,7 @@ namespace ComparisonOrchestrator
 
         // Explain default mode when developed... use DefaultValue("Developer") ?
         [InputArgument(
+            Order = 3,
             Name = "ComparisonStrategy",
             Description = "By what value the files in each data table should be compared. Supported values include comparison by: 'ContentHash' and by 'LastModified'. If not provided defaults to <not-implemented>"
         )]
@@ -108,6 +116,7 @@ namespace ComparisonOrchestrator
             {
                 ResultMessage =
                     $"{FilesToUpload.Rows.Count} files identified for upload using comparison by '{StrategyName}'.";
+                // maybe do a count of files that exist, that don't require upload and that will be uploaded out of how many files for a more complete message ?
             }
         }
     }
