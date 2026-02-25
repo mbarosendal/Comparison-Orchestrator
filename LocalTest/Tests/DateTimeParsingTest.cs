@@ -11,13 +11,13 @@ namespace LocalTest.Tests
     {
         public static void Run()
         {
-            Console.WriteLine("=== RUNNING LASTMODIFIED STRATEGY DATETIME PARSING TEST ===");
+            Console.WriteLine("=== RUNNING DATETIME STRATEGY DATETIME PARSING TEST ===");
 
             DataTable src = BuildSourceTable();
             DataTable dst = BuildDestinationTable();
 
-            var request = DataTableToObjectMapper.BuildRequest(src, dst, "LastModified");
-            var strategy = StrategyFactory.Create(request.ComparisonMode);
+            var request = DataTableToObjectMapper.BuildRequest(src, dst, "DateTime");
+            var strategy = StrategyFactory.Create(request.Strategy);
 
             var service = new ComparisonService(strategy);
             var results = service.Compare(request.Files);

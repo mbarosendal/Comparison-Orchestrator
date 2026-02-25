@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace ComparisonOrchestrator.Services.Strategy.Strategies
 {
-    public class LastModifiedStrategy : IComparisonStrategy
+    public class DateTimeStrategy : IComparisonStrategy
     {
         public List<ResultModel> Compare(List<FilePair> files)
         {

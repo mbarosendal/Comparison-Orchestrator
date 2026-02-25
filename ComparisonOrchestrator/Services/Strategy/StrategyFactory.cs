@@ -25,8 +25,8 @@ namespace ComparisonOrchestrator.Services.Strategy
             {
                 case "contenthash":
                     return new ContentHashStrategy();
-                case "lastmodified":
-                    return new LastModifiedStrategy();
+                case "datetime":
+                    return new DateTimeStrategy();
                 case "version":                        
                     return new VersionStrategy();
                 default:

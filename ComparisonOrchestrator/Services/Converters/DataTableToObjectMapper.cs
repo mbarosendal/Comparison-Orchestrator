@@ -11,7 +11,7 @@ namespace ComparisonOrchestrator.Services.Converters
         {
             var request = new CompareRequest
             {
-                ComparisonMode = strategyName,
+                Strategy = strategyName,
                 Files = new List<FilePair>()
             };
 

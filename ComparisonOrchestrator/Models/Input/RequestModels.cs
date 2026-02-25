@@ -5,7 +5,7 @@ namespace ComparisonOrchestrator.Models.Input
 {
     public class CompareRequest
     {
-        public string ComparisonMode { get; set; }
+        public string Strategy { get; set; }
         public List<FilePair> Files { get; set; }
     }
 
@@ -28,7 +28,7 @@ namespace ComparisonOrchestrator.Models.Input
         // ---- Multi-value pathway (for future expansion)
         // Strongly-typed, optional fields
         public string ContentHash { get; set; }
-        public DateTime? LastModified { get; set; }
+        public DateTime? DateTime { get; set; }
         public int? Version { get; set; }
         //public string Json { get; set; }
     }

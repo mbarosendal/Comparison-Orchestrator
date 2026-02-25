@@ -55,7 +55,7 @@
     <Compile Include="Services\Strategy\StrategyFactory.cs" />
     <Compile Include="Services\Strategy\Strategies\ContentHashStrategy.cs" />
     <Compile Include="Services\Strategy\Strategies\DefaultStrategy.cs" />
-    <Compile Include="Services\Strategy\Strategies\LastModifiedStrategy.cs" />
+    <Compile Include="Services\Strategy\Strategies\DateTimeStrategy.cs" />
     <Compile Include="Services\Converters\DataTableToObjectMapper.cs" />
     <Compile Include="Models\Input\RequestModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

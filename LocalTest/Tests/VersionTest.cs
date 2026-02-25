@@ -17,7 +17,7 @@ namespace LocalTest.Tests
             DataTable dst = BuildDestinationTable();
 
             var request = DataTableToObjectMapper.BuildRequest(src, dst, "Version");
-            var strategy = StrategyFactory.Create(request.ComparisonMode);
+            var strategy = StrategyFactory.Create(request.Strategy);
 
             var service = new ComparisonService(strategy);
             var results = service.Compare(request.Files);
