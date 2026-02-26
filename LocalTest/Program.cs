@@ -1,4 +1,5 @@
-﻿using LocalTest.Tests;
+﻿using ComparisonOrchestrator;
+using LocalTest.Tests;
 using System.Globalization;
 
 namespace LocalTest
@@ -16,7 +17,7 @@ namespace LocalTest
             VersionTest.Run(); TestsChosen = true;
 
             if (!TestsChosen)
-                Console.WriteLine("Tests are commented out. Uncomment a test to run it.");
+                Console.WriteLine("Tests are commented out. Uncomment a test to run it.");               
 
             Console.WriteLine("\n\nPress ENTER to exit...");
             Console.ReadLine();
