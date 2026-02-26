@@ -4,7 +4,7 @@
     {
         public string FileName { get; set; }
         public bool FileExists { get; set; }
-        public bool Result { get; set; } // Rename to generic column name ("Result"??) to avoid confusion with specific strategies, but it should still indicate whether an action is needed (e.g., upload, update, review) based on the comparison result??
+        public bool Result { get; set; } 
         public string Reason { get; set; }
     }
 }
