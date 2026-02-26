@@ -49,7 +49,7 @@ namespace ComparisonOrchestrator
             Description = "Vælg hvordan filer skal sammenlignes:\n " +
             "- ContentHash: Sammenligning af content hashes\n" +
             "- DateTime: Sammenligning af to tidspunkter med dato og evt. klokkeslet (dansk format prioriteres)\n" +
-            "- Version: Alfanumerisk sammenligning af versioner (fx formaterne'A' '1' '1.2' '1.00.01')."
+            "- Version: Alfanumerisk sammenligning af versioner (fx version 'A', '1', '1.2', '1.00.01')."
         )]
         public StrategyType Strategy { get; set; } = StrategyType.DateTime;
 

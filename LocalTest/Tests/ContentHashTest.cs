@@ -73,7 +73,7 @@ namespace LocalTest.Tests
             // 8) SPECIAL FILENAMES
             dt.Rows.Add(" U.txt", "HASHU");      // leading space
             dt.Rows.Add("V .txt", "HASHV");      // space before extension
-            dt.Rows.Add("W.txt ", "HASHW");      // trailing space name
+            dt.Rows.Add("W.txt ", "HASHW");      // trailing space name is different from file W.txt
             dt.Rows.Add("X(1).txt", "HASHX1");   // parentheses
             dt.Rows.Add("Y-β.txt", "HASHY");     // unicode char beta
 
@@ -104,7 +104,7 @@ namespace LocalTest.Tests
             dt.Rows.Add("H.txt", "HASH8");       // "HASH-8" != "HASH8" → upload
 
             dt.Rows.Add("I.txt", "XYZ");         // src empty → upload
-            dt.Rows.Add("J.txt", "XYZ");         // src whitespace → upload
+            dt.Rows.Add("J.txt", "XYZ");         // src all whitespace → upload
             dt.Rows.Add("Z.txt", "XYZ");         // src null → upload
 
             // 2) HEX-LIKE (MD5)

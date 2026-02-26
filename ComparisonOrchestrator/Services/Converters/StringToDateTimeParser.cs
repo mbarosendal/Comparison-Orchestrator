@@ -71,7 +71,7 @@ namespace ComparisonOrchestrator.Services.Converters
         };
 
         // Tries to parse a datetime string using multiple formats and cultures, prioritize exact parsing first, and return null only if all attempts fail
-        // Could add parsing explanation in Reason column for which format was assumed??
+        // Could add parsing explanation in Reason column for which format was used??
         public static DateTime? Parse(string value)
         {
             if (string.IsNullOrWhiteSpace(value))
