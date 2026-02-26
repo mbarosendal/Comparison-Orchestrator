@@ -45,7 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Orchestrator.cs" />
+    <Compile Include="FileComparison.cs" />
     <Compile Include="Models\Output\ResultModel.cs" />
     <Compile Include="Services\Comparison\ComparisonService.cs" />
     <Compile Include="Services\Converters\StringToDateTimeParser.cs" />

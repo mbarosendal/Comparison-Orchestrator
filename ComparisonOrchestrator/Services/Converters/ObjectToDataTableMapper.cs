@@ -20,7 +20,7 @@ namespace ComparisonOrchestrator.Services.Converters
                 var row = dt.NewRow();
                 row["FileName"] = r.FileName;
                 row["FileExists"] = r.FileExists;
-                row["ShouldUpload"] = r.ShouldUpload;
+                row["ShouldUpload"] = r.Result;
                 row["Reason"] = r.Reason;
                 dt.Rows.Add(row);
             }

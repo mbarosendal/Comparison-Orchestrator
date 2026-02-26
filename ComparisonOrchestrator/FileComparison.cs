@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Linq;
 
 //public enum StrategyType
 //{
@@ -21,9 +22,12 @@ namespace ComparisonOrchestrator
 {
     [Action(
         Id = "CompareFilesOrchestrator",
-        Description = "Sammenligner to datatabeller med filer ved hjælp af en valgt sammenligningsstrategi og returnerer en tabel med resultaterne."
+        Description = "Sammenligner to datatabeller med filer ved hjælp af en valgt sammenligningsstrategi og returnerer en tabel med resultaterne." +
+        "OBS: Resultatet af sammenligning prioriterer filer fra den første tabel (FirstFilesTable), fx " +
+        "Sammenligning ved DateTime: \"Er filen nyere?\" " +
+        "Resultat: True (filen fra første tabel er nyere)"
     )]
-    public class Orchestrator : ActionBase
+    public class FileComparison : ActionBase
     {
     //  Input arguments
 
@@ -32,7 +36,7 @@ namespace ComparisonOrchestrator
             Name = "FirstFilesTable",
             Description = "En datatabel med information om det første sæt filer. Tabellen skal indeholde:\n" +
                           "- en kolonne \"FileName\" med filnavne (med eller uden filendelsen)\n" +
-                          "- en kolonne \"Value\" med værdier til den valgte sammenligningsstrategi"
+                          "- en kolonne \"Value\" med værdier til den valgte sammenligningsstrategi\n\n"                          
         )]
         public DataTable FirstFilesTable { get; set; }
 
@@ -45,10 +49,10 @@ namespace ComparisonOrchestrator
 
         [InputArgument(
             Order = 3,
-            Name = "SammenligningsStrategi",
+            Name = "ComparisonStrategy",
             Description = "Vælg hvordan filer skal sammenlignes:\n " +
-            "- ContentHash: Sammenligning af content hashes\n" +
             "- DateTime: Sammenligning af to tidspunkter med dato og evt. klokkeslet (dansk format prioriteres)\n" +
+            "- ContentHash: Sammenligning af content hashes (case-insensitive)\n" +
             "- Version: Alfanumerisk sammenligning af versioner (fx version 'A', '1', '1.2', '1.00.01').",
             SuggestedValues = new string[] { "DateTime", "ContentHash", "Version" } // Will make the strategy a dropdown list in PAD
         )]
@@ -103,14 +107,13 @@ namespace ComparisonOrchestrator
             // Step 4: Convert the list of ResultModel objects back to a DataTable for output
             ResultsTable = ObjectToDataTableMapper.ToDataTable(results);
 
-            // Step 5: Set the ResultMessage based on the comparison results
+            // Step 5: Set the succesful ResultMessage based on the comparison results if no issues were found
             if (string.IsNullOrEmpty(ResultMessage))
             {
-                ResultMessage = $"{ResultsTable.Rows.Count} filer markeret til upload via strategien '{StrategySelector.ToString()}'.";
+                int trueCount = ResultsTable.AsEnumerable().Count(row => string.Equals(row["ShouldUpload"]?.ToString(), "True", StringComparison.OrdinalIgnoreCase));
 
-                //$"Total antal filer i første tabel er {FirstFilesTable.Rows.Count} og {SecondFilesTable.Rows.Count} i anden tabel.\n" +
-                //$"Der er fundet {ResultsTable.Rows.Count} antal filpar via strategien '{Strategy.ToString()}\n" +
-                //$"{ResultsTable.Rows.Contains("True")}'.";
+                ResultMessage = $"Den valgte strategy er '{StrategySelector}'.\n" +
+                $"Ud af {request.Files.Count} filpar blev {trueCount} evalueret til True.";
             }
         }
     }

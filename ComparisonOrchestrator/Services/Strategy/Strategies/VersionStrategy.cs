@@ -20,7 +20,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = false,
-                        ShouldUpload = true,
+                        Result = true,
                         Reason = "Destination missing"
                     });
                     continue;
@@ -36,7 +36,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        ShouldUpload = true,
+                        Result = true,
                         Reason = "Missing or invalid version value"
                     });
                     continue;
@@ -54,7 +54,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        ShouldUpload = true, // Upload to be safe??
+                        Result = true, // Upload to be safe??
                         Reason = $"Version types differ or unknown ({srcType.ToString()} & {dstType.ToString()})"
                     });
                     continue;
@@ -74,7 +74,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 {
                     FileName = pair.FileName,
                     FileExists = true,
-                    ShouldUpload = isSourceNewer,
+                    Result = isSourceNewer,
                     Reason = isSourceNewer
                         ? "Source version is newer"
                         : (cmp == 0 ? "Versions are equal" : "Destination version is newer")

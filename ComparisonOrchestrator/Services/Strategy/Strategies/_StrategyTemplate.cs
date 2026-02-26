@@ -22,7 +22,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = false,
-                        ShouldUpload = true,
+                        Result = true,
                         Reason = "File missing in destination"
                     });
                     continue; // always 'continue' to next file pair after handling a case, as we have determined the result for this pair
@@ -35,7 +35,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        ShouldUpload = true,
+                        Result = true,
                         Reason = "One or both <values> missing"
                     });
                     continue;
