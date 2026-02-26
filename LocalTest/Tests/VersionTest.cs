@@ -37,10 +37,10 @@ namespace LocalTest.Tests
 
             // LETTER CASES                     THE CHALLENGE
             dt.Rows.Add("A.txt", "A");       
-            dt.Rows.Add("B.txt", "B");          // equal test
+            dt.Rows.Add("B.txt", "B");          // lower case letter dst, "b" is considered newer than "B" according to ASCII values, but should be considered equal in a case-insensitive comparison
             dt.Rows.Add("C.txt", "Z");       
-            dt.Rows.Add("D.txt", "b");          // lowercase letter test, "b" is considered newer than "B" according to ASCII values, but should be considered equal in a case-insensitive comparison
-            dt.Rows.Add("D1.txt", "Æ");         // Danish letter test, should be older than Ø and Å
+            dt.Rows.Add("D.txt", "b");          // lowercase letter src
+            dt.Rows.Add("D1.txt", "Æ");         // Danish letter test, Æ should be older than Ø and Å
 
             // INTEGER CASES
             dt.Rows.Add("E.txt", "1");       
@@ -103,7 +103,7 @@ namespace LocalTest.Tests
             dt.Rows.Add("M.txt", "1.1");        // source is newer          = should upload
             dt.Rows.Add("N.txt", "3.2");        // source is newer          = should upload
             dt.Rows.Add("O.txt", "3.2.0");      // source is newer          = should upload
-            dt.Rows.Add("P.txt", "4.0.0");      // equal                    = don't upload
+            dt.Rows.Add("P.txt", "4.0.0");      // source is newer          = should upload
 
             // MISMATCH / INVALID CASES
             dt.Rows.Add("Q.txt", "A");          // when in doubt            = should upload

@@ -55,7 +55,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                         FileName = pair.FileName,
                         FileExists = true,
                         ShouldUpload = true, // Upload to be safe??
-                        Reason = $"Version types differ or unsupported ({srcType.ToString()} & {dstType.ToString()})"
+                        Reason = $"Version types differ or unknown ({srcType.ToString()} & {dstType.ToString()})"
                     });
                     continue;
                 }

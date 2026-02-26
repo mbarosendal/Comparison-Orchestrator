@@ -11,9 +11,9 @@ namespace LocalTest
 
             //ContentHashTest.Run(); TestsChosen = true;
 
-            DateTimeParsingTest.Run(); TestsChosen = true;
+            //DateTimeParsingTest.Run(); TestsChosen = true;
 
-            //VersionTest.Run(); TestsChosen = true;
+            VersionTest.Run(); TestsChosen = true;
 
             if (!TestsChosen)
                 Console.WriteLine("Tests are commented out. Uncomment a test to run it.");
