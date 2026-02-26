@@ -10,12 +10,12 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 
-public enum StrategyType
-{
-    ContentHash,
-    DateTime,
-    Version
-}
+//public enum StrategyType
+//{
+//    ContentHash,
+//    DateTime,
+//    Version
+//}
 
 namespace ComparisonOrchestrator
 {
@@ -43,17 +43,17 @@ namespace ComparisonOrchestrator
         )]
         public DataTable SecondFilesTable { get; set; }
 
-        // Strategy is of enum type to get type-safety and show as dropdown in PAD
         [InputArgument(
             Order = 3,
             Name = "SammenligningsStrategi",
             Description = "Vælg hvordan filer skal sammenlignes:\n " +
             "- ContentHash: Sammenligning af content hashes\n" +
             "- DateTime: Sammenligning af to tidspunkter med dato og evt. klokkeslet (dansk format prioriteres)\n" +
-            "- Version: Alfanumerisk sammenligning af versioner (fx version 'A', '1', '1.2', '1.00.01')."
+            "- Version: Alfanumerisk sammenligning af versioner (fx version 'A', '1', '1.2', '1.00.01').",
+            SuggestedValues = new string[] { "DateTime", "ContentHash", "Version" } // Will make the strategy a dropdown list in PAD
         )]
-        [DefaultValue(StrategyType.DateTime)]
-        public StrategyType Strategy { get; set; } = StrategyType.DateTime;
+        [DefaultValue("DateTime")]
+        public string StrategySelector { get; set; }
 
     //  Output arguments
 
@@ -90,7 +90,7 @@ namespace ComparisonOrchestrator
             CompareRequest request = DataTableToObjectMapper.BuildRequest(
                 FirstFilesTable,
                 SecondFilesTable,
-                Strategy.ToString()
+                StrategySelector.ToString()
             );
 
             // Step 2: Create the appropriate comparison strategy based on the selected enum value
@@ -106,7 +106,7 @@ namespace ComparisonOrchestrator
             // Step 5: Set the ResultMessage based on the comparison results
             if (string.IsNullOrEmpty(ResultMessage))
             {
-                ResultMessage = $"{ResultsTable.Rows.Count} filer markeret til upload via strategien '{Strategy.ToString()}'.";
+                ResultMessage = $"{ResultsTable.Rows.Count} filer markeret til upload via strategien '{StrategySelector.ToString()}'.";
 
                 //$"Total antal filer i første tabel er {FirstFilesTable.Rows.Count} og {SecondFilesTable.Rows.Count} i anden tabel.\n" +
                 //$"Der er fundet {ResultsTable.Rows.Count} antal filpar via strategien '{Strategy.ToString()}\n" +
