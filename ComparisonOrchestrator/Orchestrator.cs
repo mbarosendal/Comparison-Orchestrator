@@ -7,6 +7,7 @@ using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK;
 using Microsoft.PowerPlatform.PowerAutomate.Desktop.Actions.SDK.Attributes;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 
 public enum StrategyType
@@ -51,6 +52,7 @@ namespace ComparisonOrchestrator
             "- DateTime: Sammenligning af to tidspunkter med dato og evt. klokkeslet (dansk format prioriteres)\n" +
             "- Version: Alfanumerisk sammenligning af versioner (fx version 'A', '1', '1.2', '1.00.01')."
         )]
+        [DefaultValue(StrategyType.DateTime)]
         public StrategyType Strategy { get; set; } = StrategyType.DateTime;
 
     //  Output arguments
