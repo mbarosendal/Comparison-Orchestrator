@@ -97,7 +97,7 @@ namespace ComparisonOrchestrator
                 StrategySelector.ToString()
             );
 
-            // Step 2: Create the appropriate comparison strategy based on the selected enum value
+            // Step 2: Create the appropriate comparison strategy based on the selected value
             var strategy = StrategyFactory.Create(request.Strategy);
 
             // Step 3: Perform the comparison using the ComparisonService
