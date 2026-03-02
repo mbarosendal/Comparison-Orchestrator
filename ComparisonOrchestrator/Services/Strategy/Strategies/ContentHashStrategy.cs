@@ -20,7 +20,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = false,
-                        Result = true,
+                        ShouldUpload = true,
                         Reason = "File missing in destination"
                     });
                     continue;
@@ -33,7 +33,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        Result = true,
+                        ShouldUpload = true,
                         Reason = "One or both content hashes missing"
                     });
                     continue;
@@ -46,7 +46,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 {
                     FileName = pair.FileName,
                     FileExists = true,
-                    Result = !match, // (different = UPLOAD, same = DON'T upload)
+                    ShouldUpload = !match, // (different = UPLOAD, same = DON'T upload)
                     Reason = match ? "Content hash matches" : "Content hash differs"
                 });
             }

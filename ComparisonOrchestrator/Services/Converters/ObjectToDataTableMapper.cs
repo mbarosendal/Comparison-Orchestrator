@@ -15,12 +15,14 @@ namespace ComparisonOrchestrator.Services.Converters
             dt.Columns.Add("ShouldUpload", typeof(bool));
             dt.Columns.Add("Reason", typeof(string));
 
+            // 
+
             foreach (var r in results)
             {
                 var row = dt.NewRow();
                 row["FileName"] = r.FileName;
                 row["FileExists"] = r.FileExists;
-                row["ShouldUpload"] = r.Result;
+                row["ShouldUpload"] = r.ShouldUpload;
                 row["Reason"] = r.Reason;
                 dt.Rows.Add(row);
             }

@@ -20,7 +20,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = false,
-                        Result = true,
+                        ShouldUpload = true,
                         Reason = "File missing in destination"
                     });
                     continue;
@@ -37,7 +37,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     {
                         FileName = pair.FileName,
                         FileExists = true,
-                        Result = true,
+                        ShouldUpload = true,
                         Reason = "Missing or invalid timestamp"
                     });
                     continue;
@@ -50,7 +50,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 {
                     FileName = pair.FileName,
                     FileExists = true,
-                    Result = shouldUpload,
+                    ShouldUpload = shouldUpload,
                     Reason = shouldUpload
                         ? "Source timestamp is newer"
                         : "Destination is up to date"

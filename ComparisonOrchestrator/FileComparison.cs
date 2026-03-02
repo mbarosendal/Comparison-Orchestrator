@@ -113,7 +113,7 @@ namespace ComparisonOrchestrator
                 int trueCount = ResultsTable.AsEnumerable().Count(row => string.Equals(row["ShouldUpload"]?.ToString(), "True", StringComparison.OrdinalIgnoreCase));
 
                 ResultMessage = $"Den valgte strategy var '{StrategySelector}'.\n" +
-                $"Første tabel havde {FirstFilesTable.Rows.Count} rækker og anden table havde {SecondFilesTable.Rows.Count}" +
+                $"Første tabel havde {FirstFilesTable.Rows.Count} rækker og anden table havde {SecondFilesTable.Rows.Count}.\n" +
                 $"{trueCount} ud af {request.Files.Count} filpar blev evalueret til True.";
             }
         }

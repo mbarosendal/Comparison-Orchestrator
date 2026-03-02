@@ -100,7 +100,7 @@ namespace LocalTest.Tests
             foreach (var r in results)
             {
                 Console.WriteLine(
-                    $"{r.FileName,-20} | {r.FileExists,-6} | {r.Result,-6} | {r.Reason}");
+                    $"{r.FileName,-20} | {r.FileExists,-6} | {r.ShouldUpload,-6} | {r.Reason}");
             }
 
             Console.WriteLine("--------------------------------------------------------------");

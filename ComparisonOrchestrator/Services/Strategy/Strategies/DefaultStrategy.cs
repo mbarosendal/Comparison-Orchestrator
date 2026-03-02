@@ -17,7 +17,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 {
                     FileName = pair.FileName,
                     FileExists = pair.Destination != null,
-                    Result = pair.Destination == null,
+                    ShouldUpload = pair.Destination == null,
                     Reason = pair.Destination == null
                         ? "File missing in destination"
                         : "No comparison mode: assuming existing file is OK"

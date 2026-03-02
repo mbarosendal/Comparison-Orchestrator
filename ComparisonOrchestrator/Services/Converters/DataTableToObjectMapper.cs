@@ -21,6 +21,9 @@ namespace ComparisonOrchestrator.Services.Converters
                 string srcFileName = srcRow["FileName"]?.ToString();
                 string srcValue = srcRow["Value"]?.ToString();
 
+                // Scrub empty or null file names ? 
+                // if string.IsNullOrWhiteSpace(srcFileName) continue; ??
+
                 // Look for the same file by name in the destination table
                 DataRow destRow = FindByName(tblDestination, srcFileName);
                 string destValue = destRow?["Value"]?.ToString();

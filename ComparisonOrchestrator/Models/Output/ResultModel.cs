@@ -4,7 +4,7 @@
     {
         public string FileName { get; set; }
         public bool FileExists { get; set; }
-        public bool Result { get; set; } 
+        public bool ShouldUpload { get; set; } 
         public string Reason { get; set; }
     }
 }
