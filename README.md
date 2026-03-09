@@ -19,6 +19,7 @@ Note
     *   `FileExists`
     *   `ShouldUpload`
     *   `Reason`
+*   Contains a test project, "LocalTest," with simple, extendable tests for each strategy.
 
 ***
 
