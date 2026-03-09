@@ -23,13 +23,6 @@ Note
 
 ***
 
-Absolutely — here is a **compact Notes section** you can drop into your README right after the introduction.  
-It’s short, clear, and explains **exactly how the DateTime and Version strategies work**, what formats are supported, and what corner cases users should be aware of.
-
-You can paste this directly under your intro.
-
-***
-
 # 📝 Notes on Comparison Logic
 
 Below is a short overview of how each strategy works and what formats or edge cases to be aware of.
