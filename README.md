@@ -2,8 +2,6 @@
 
 A C#–based Power Automate Desktop (PAD) custom action used to compare two sets of files using different strategies (DateTime, ContentHash, Version). The action returns a full result table with evaluation flags such as `FileExists`, `ShouldUpload`, and `Reason`.
 
-Note
-
 ***
 
 ## Features
