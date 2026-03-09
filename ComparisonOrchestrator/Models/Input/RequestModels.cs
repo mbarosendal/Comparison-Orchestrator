@@ -20,16 +20,16 @@ namespace ComparisonOrchestrator.Models.Input
     {
         public string FileName { get; set; }
 
-        // ---- Single-value pathway
+        // ----- Single-value pathway
         /// Raw value provided by PAD for the current comparison mode (string form).
         public string Value { get; set; }
 
 
         // ---- Multi-value pathway (for future expansion)
         // Strongly-typed, optional fields
-        public string ContentHash { get; set; }
-        public DateTime? DateTime { get; set; }
-        public int? Version { get; set; }
+        //public string ContentHash { get; set; }
+        //public DateTime? DateTime { get; set; }
+        //public int? Version { get; set; }
         //public string Json { get; set; }
     }
 }

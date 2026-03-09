@@ -15,8 +15,6 @@ namespace ComparisonOrchestrator.Services.Converters
             dt.Columns.Add("ShouldUpload", typeof(bool));
             dt.Columns.Add("Reason", typeof(string));
 
-            // 
-
             foreach (var r in results)
             {
                 var row = dt.NewRow();
