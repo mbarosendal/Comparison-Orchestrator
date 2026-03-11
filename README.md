@@ -2,8 +2,6 @@
 
 A C#–based Power Automate Desktop (PAD) custom action used to compare two sets of files using different strategies (DateTime, ContentHash, Version). The action returns a full result table with evaluation flags such as `FileExists`, `ShouldUpload`, and `Reason`.
 
-Note
-
 ***
 
 ## Features
@@ -19,13 +17,7 @@ Note
     *   `FileExists`
     *   `ShouldUpload`
     *   `Reason`
-
-***
-
-Absolutely — here is a **compact Notes section** you can drop into your README right after the introduction.  
-It’s short, clear, and explains **exactly how the DateTime and Version strategies work**, what formats are supported, and what corner cases users should be aware of.
-
-You can paste this directly under your intro.
+*   Contains a test project, "LocalTest," with simple, extendable tests for each strategy.
 
 ***
 
