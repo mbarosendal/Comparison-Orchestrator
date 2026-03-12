@@ -56,7 +56,7 @@ namespace ComparisonOrchestrator
             "- Version: Alfanumerisk sammenligning af versioner (fx version 'A', '1', '1.2', '1.00.01').",
             SuggestedValues = new string[] { "DateTime", "ContentHash", "Version" } // Will make the strategy a dropdown list in PAD
         )]
-        [DefaultValue("DateTime")]
+        [DefaultValue(null)]
         public string StrategySelector { get; set; }
 
     //  Output arguments

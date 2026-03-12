@@ -72,57 +72,62 @@ namespace ComparisonOrchestrator.Services.Converters
 
         // Tries to parse a datetime string using multiple formats and cultures, prioritize exact parsing first, and return null only if all attempts fail
         // Could add parsing explanation in Reason column for which format was used??
-        public static DateTime? Parse(string value, bool isSource)
+        public static DateTime? Parse(string value, bool isSource, out string result)
         {
+            result = null;
+
             if (string.IsNullOrWhiteSpace(value))
                 return null;
 
+            // Try invariant formats first
             if (DateTime.TryParseExact(value, InvariantFormats, Invariant,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out var dt))
-                return ChangeIfSourceIsMidnight(dt);
+                return FinalizeResult(dt, isSource, out result);
 
-            // Prioritize Danish formats over US formats? This means 02/03/2026 will be 2nd of March, 2026 (DA), not 3rd of February, 2026 (US) - otherwise switch this and the next condition to change priority
+            // Then Danish formats
             if (DateTime.TryParseExact(value, DanishFormats, Da,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out dt))
-                return ChangeIfSourceIsMidnight(dt);
+                return FinalizeResult(dt, isSource, out result);
 
+            // Then US formats
             if (DateTime.TryParseExact(value, UsFormats, Us,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out dt))
-                return ChangeIfSourceIsMidnight(dt);
+                return FinalizeResult(dt, isSource, out result);
 
+            // Fallback Danish
             if (DateTime.TryParse(value, Da,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out dt))
-                return ChangeIfSourceIsMidnight(dt);
+                return FinalizeResult(dt, isSource, out result);
 
+            // Fallback US
             if (DateTime.TryParse(value, Us,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out dt))
-                return ChangeIfSourceIsMidnight(dt);
+                return FinalizeResult(dt, isSource, out result);
 
+            // Fallback invariant
             if (DateTime.TryParse(value, Invariant,
                 DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeLocal,
                 out dt))
-                return ChangeIfSourceIsMidnight(dt);
+                return FinalizeResult(dt, isSource, out result);
 
+            result = null;
             return null;
         }
 
-        private static DateTime ChangeIfSourceIsMidnight(DateTime dt)
+        private static DateTime FinalizeResult(DateTime dt, bool isSource, out string result)
         {
-            // If time is EXACTLY 00:00:00 - change ToD to 23:59 same day
-            if (dt.TimeOfDay == TimeSpan.Zero)
+            if (isSource && dt.TimeOfDay == TimeSpan.Zero)
             {
-                return new DateTime(
-                    dt.Year, dt.Month, dt.Day,
-                    23, 59, 0,
-                    dt.Kind
-                );
+                result = " (midnight changed)";
+                return new DateTime(dt.Year, dt.Month, dt.Day, 23, 59, 0, dt.Kind);
             }
 
+            result = null;
             return dt;
         }
     }

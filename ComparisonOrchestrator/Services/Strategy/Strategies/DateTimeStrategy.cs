@@ -1,6 +1,7 @@
 ﻿using ComparisonOrchestrator.Models.Input;
 using ComparisonOrchestrator.Models.Output;
 using ComparisonOrchestrator.Services.Converters;
+using System;
 using System.Collections.Generic;
 
 namespace ComparisonOrchestrator.Services.Strategy.Strategies
@@ -26,9 +27,12 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     continue;
                 }
 
-                // Try to parse raw timestamps as datetime
-                var srcDate = StringToDateTimeParser.Parse(pair.Source.Value, isSource:true);
-                var dstDate = StringToDateTimeParser.Parse(pair.Destination.Value, isSource:false);
+                // Try to parse raw timestamps as datetime and add feedback
+                string srcFeedback;
+                string dstFeedback; // Future use for destination-specific feedback?
+                var srcDate = StringToDateTimeParser.Parse(pair.Source.Value, isSource:true, out srcFeedback);
+                var dstDate = StringToDateTimeParser.Parse(pair.Destination.Value, isSource:false, out dstFeedback);
+                string Feedback = srcFeedback + dstFeedback;
 
                 // Case 2: Invalid or missing timestamps
                 if (!srcDate.HasValue || !dstDate.HasValue)
@@ -38,7 +42,7 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                         FileName = pair.FileName,
                         FileExists = true,
                         ShouldUpload = true,
-                        Reason = "Missing or invalid timestamp"
+                        Reason = "Missing or invalid timestamp" + (Feedback ?? "")
                     });
                     continue;
                 }
@@ -52,8 +56,8 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                     FileExists = true,
                     ShouldUpload = shouldUpload,
                     Reason = shouldUpload
-                        ? "Source timestamp is newer"
-                        : "Destination is up to date"
+                        ? "Source timestamp is newer" + (Feedback ?? "")
+                        : "Destination is up to date" + (Feedback ?? "")
                 });
             }
 
