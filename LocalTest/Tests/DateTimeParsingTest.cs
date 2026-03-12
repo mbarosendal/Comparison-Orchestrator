@@ -83,7 +83,7 @@ namespace LocalTest.Tests
             dt.Rows.Add("N.txt", "02-03-2026");                     // source is older              = don't upload (due to DA format)               should Danish format be prioritized? Probably
             dt.Rows.Add("O.txt", "03-02-2026");                     // source is newer              = should upload (due to DA format)
             dt.Rows.Add("P.txt", "2026-02-18T14:35:22Z");           // source is newer              = should upload                                 should trailing spaces in filename be trimmed? Probably not?
-            dt.Rows.Add("Midnight.txt", "2025-02-12T09:04:30Z");        // Source should be newer       = should upload                                 introduced a NormalizeMidnight function to change source tables with ToD 00:00 to 23:59, meaning files of the same date always get transferred (fix for Dalux to ACC sync)
+            dt.Rows.Add("Midnight.txt", "2025-02-12T09:04:30Z");        // Source should be newer       = don't upload                                 introduced a NormalizeMidnight function to change source tables with ToD 00:00 to 23:59, meaning files of the same date always get transferred (fix for Dalux to ACC sync)
             dt.Rows.Add("Midnight2.txt", "2025-02-12");              
             return dt;
         }

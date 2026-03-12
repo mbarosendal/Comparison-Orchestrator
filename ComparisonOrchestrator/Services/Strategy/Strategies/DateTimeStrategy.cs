@@ -1,6 +1,7 @@
 ﻿using ComparisonOrchestrator.Models.Input;
 using ComparisonOrchestrator.Models.Output;
 using ComparisonOrchestrator.Services.Converters;
+using System;
 using System.Collections.Generic;
 
 namespace ComparisonOrchestrator.Services.Strategy.Strategies
@@ -27,8 +28,9 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 }
 
                 // Try to parse raw timestamps as datetime
-                var srcDate = StringToDateTimeParser.Parse(pair.Source.Value, isSource:true);
-                var dstDate = StringToDateTimeParser.Parse(pair.Destination.Value, isSource:false);
+                bool isSrcMidnight;
+                var srcDate = StringToDateTimeParser.Parse(pair.Source.Value, isSource:true, out isSrcMidnight);
+                var dstDate = StringToDateTimeParser.Parse(pair.Destination.Value, isSource:false, out isSrcMidnight);
 
                 // Case 2: Invalid or missing timestamps
                 if (!srcDate.HasValue || !dstDate.HasValue)
@@ -46,14 +48,16 @@ namespace ComparisonOrchestrator.Services.Strategy.Strategies
                 // Case 3: Compare timestamps to determine if upload is needed
                 bool shouldUpload = srcDate.Value > dstDate.Value;
 
+                Console.WriteLine($"srcDate={srcDate}, dstDate={dstDate}, srcChanged={isSrcMidnight}");
+
                 results.Add(new ResultModel
                 {
                     FileName = pair.FileName,
                     FileExists = true,
                     ShouldUpload = shouldUpload,
                     Reason = shouldUpload
-                        ? "Source timestamp is newer"
-                        : "Destination is up to date"
+                        ? $"Source timestamp is newer{(isSrcMidnight ? " (midnight was changed)" : "")}"
+                        : $"Destination is up to date{(isSrcMidnight ? " (midnight was changed)" : "")}"
                 });
             }
 
