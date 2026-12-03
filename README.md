@@ -1,4 +1,4 @@
-# 📘 ComparisonOrchestrator
+# ComparisonOrchestrator
 
 A C#–based Power Automate Desktop (PAD) custom action used to compare two sets of files using different strategies (DateTime, ContentHash, Version). The action returns a full result table with evaluation flags such as `FileExists`, `ShouldUpload`, and `Reason`.
 
@@ -16,18 +16,18 @@ A C#–based Power Automate Desktop (PAD) custom action used to compare two sets
     *   `FileName`
     *   `FileExists`
     *   `ShouldUpload`
-    *   `Reason`
+    *   `Reasoning`
 *   Contains a test project, "LocalTest," with simple, extendable tests for each strategy.
 
 ***
 
-# 📝 Notes on Comparison Logic
+# Notes on Comparison Logic
 
 Below is a short overview of how each strategy works and what formats or edge cases to be aware of.
 
 ***
 
-## ⏱ DateTime Comparison (DateTimeStrategy)
+## DateTime Comparison (DateTimeStrategy)
 
 The DateTime strategy compares two timestamps and decides:
 
@@ -84,7 +84,7 @@ This ensures uncertain comparisons default to *safe upload*.
 
 ***
 
-## 🔢 Version Comparison (VersionStrategy)
+## Version Comparison (VersionStrategy)
 
 The version strategy detects and compares multiple version formats:
 
@@ -141,7 +141,7 @@ This prevents silent mismatches.
 
 ***
 
-## 📌 Summary
+## Summary
 
 Strategies are designed to safely handle:
 
@@ -152,7 +152,7 @@ Strategies are designed to safely handle:
 
 Whenever values are unclear, the orchestrator defaults to:
 
-👉 **"Upload to be safe"**
+**"Upload to be safe"**
 
 ## Usage in Power Automate Desktop
 
@@ -177,7 +177,7 @@ Same structure as FirstFilesTable:
 *   `FileName`
 *   `Value`
 
-📌 *Order of comparison is ALWAYS:*  
+*Order of comparison is ALWAYS:*  
 **First file vs. Second file**
 
 ***
@@ -225,7 +225,7 @@ This makes it easy to build conditional flows in PAD (e.g., only upload when `Sh
 
 ***
 
-## 🧩 Adding New Comparison Strategies (C#)
+## Adding New Comparison Strategies (C#)
 
 The architecture  supports scalable strategy injection via **StrategyFactory**.  
 Creating a new strategy is easy:
